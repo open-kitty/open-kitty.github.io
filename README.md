@@ -1,2 +1,63 @@
 # open-kitty.github.io
-Public docsite and entrypoint for the Open Kitty Organization, containing references to the technical ecosystem, and an organizational description.
+
+Public docsite and entrypoint for the Open Kitty Organization, containing references to the technical ecosystem, and an organizational description: **<https://open-kitty.github.io/>**.
+
+The site is built with [Doc Kitty](https://github.com/open-kitty/doc-kitty) (`@open-kitty/doc-toolkit`, Astro + Starlight).
+
+## Where the content lives
+
+| Content | Lives in | On the site |
+| --- | --- | --- |
+| Purpose and mission (`README.md`), creed, governance, history (`foundation/`) | [open-kitty/.github](https://github.com/open-kitty/.github) | `/`, `/values/`, `/governance/`, `/history/`: pulled in at build time; only frontmatter and links are adapted |
+| Ecosystem catalogue (`ecosystem.yaml`) and repository images (`assets/repositories/`) | [open-kitty/.github](https://github.com/open-kitty/.github) | `/ecosystem/` |
+| Ways of working, foundations, acknowledgements | [`content/`](content/) in this repository | `/ways-of-working/`, `/foundations/`, `/acknowledgements/` |
+
+To change the foundational pages or the list of repositories, edit open-kitty/.github. The site picks the change up on its next build: daily, on every push to `main`, or through **Actions → Site → Run workflow**.
+
+Pages marked `doc_status: draft` are published as `noindex` pages, because the workflow sets `DK_PUBLISH_DRAFTS: 'on'`. Setting it to `'off'` is not enough to hide them: the hand-written sidebar in `src/navigation.mjs` links every page, and the build fails on a sidebar slug whose page is left out. The intended path is to mark a page `doc_status: active` once its wording is approved. To hide a draft instead, remove its sidebar entry as well as setting `'off'`.
+
+`catalogue/ecosystem.yaml` is the draft of the catalogue for open-kitty/.github. The build uses it only while open-kitty/.github has no `ecosystem.yaml`, and it should be removed once that file exists there.
+
+### Add a repository to the ecosystem page
+
+Add an entry to `ecosystem.yaml` in open-kitty/.github:
+
+```yaml
+  - id: my-repo                     # kebab-case, unique
+    name: My Repo
+    description: >-                 # up to 300 characters
+      What it is for, in one or two sentences.
+    image: assets/repositories/my-repo/my-repo-social-preview.png   # a path in open-kitty/.github
+    image_alt: What the image shows.
+    github: https://github.com/open-kitty/my-repo
+    docs: https://open-kitty.github.io/my-repo/                     # optional
+```
+
+The build validates every entry. A missing field, a malformed URL or a missing image fails it with a message naming the entry. The image is resized to a WebP of at most 100 KB.
+
+## Build locally
+
+The toolkit is published on GitHub Packages, which needs a token with `read:packages` even for public packages. Put the token in your user-level `~/.npmrc`, not in the project's `.npmrc`:
+
+```ini
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+```sh
+git clone https://github.com/open-kitty/.github .github-content    # the content (gitignored)
+npm ci
+npm run assemble        # add: -- --catalogue catalogue/ecosystem.yaml   while .github has none
+npm run validate        # frontmatter and links in the assembled tree
+npm run dev             # or: npm run build && npm run preview
+npm test                # unit tests for the assembly and the catalogue
+```
+
+## Deployment
+
+`.github/workflows/site.yml` builds every pull request and deploys `main` to GitHub Pages. An organisation owner sets **Settings → Pages → Source** to **GitHub Actions** once.
+
+The project sites under `https://open-kitty.github.io/<repository>/` are deployed by their own repositories and are unaffected. `scripts/check-reserved-paths.mjs` fails the build if this site would publish a path that shadows one of them.
+
+## Planning
+
+This site was built as the Spec Kitty mission `org-website-01MA4152`; see [`kitty-specs/`](kitty-specs/).

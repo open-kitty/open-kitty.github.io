@@ -1,0 +1,84 @@
+---
+/*
+ * The ecosystem hub: one card per repository in the catalogue that
+ * scripts/assemble.mjs validated and wrote to .build/ecosystem.json (the
+ * catalogue itself lives in open-kitty/.github, ecosystem.yaml).
+ *
+ * Framed like the toolkit's own paged-hub route (StarlightPage) and styled with
+ * its hub card classes. Unlike a toolkit hub card, a repository card has two
+ * destinations (GitHub and the documentation site), so the card is not one
+ * card-wide link: it holds two sibling links, each naming the repository.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '@open-kitty/doc-toolkit/styles/hub.css';
+import '../styles/ecosystem.css';
+import catalogue from '../../.build/ecosystem.json';
+
+interface Repository {
+  id: string;
+  name: string;
+  description: string;
+  image: string;
+  image_alt: string;
+  width: number;
+  height: number;
+  github: string;
+  docs?: string;
+}
+
+const repositories = catalogue.repositories as Repository[];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const description =
+  'The repositories of the Open Kitty ecosystem: what each one is for, where its code lives and where to read its documentation.';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Ecosystem',
+    description,
+    doc_status: 'active',
+    kind: 'Hub',
+    prev: false,
+    next: false,
+  }}
+>
+  <p>
+    Open Kitty is an ecosystem of independently useful capabilities. Each repository offers value on its own and
+    cooperates with the others through meaningful contracts. Use what helps; you need not adopt the rest.
+  </p>
+  <section class="dk-hub ok-ecosystem" aria-label="Ecosystem repositories">
+    <ul class="dk-hub__list ok-ecosystem__list" role="list">
+      {
+        repositories.map((repo) => (
+          <li class="dk-hub__item">
+            <article class="dk-hub__card ok-repo" aria-labelledby={`repo-${repo.id}`}>
+              <img
+                class="ok-repo__image"
+                src={`${base}${repo.image}`}
+                alt={repo.image_alt}
+                width={repo.width}
+                height={repo.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <h2 class="dk-hub__title ok-repo__title" id={`repo-${repo.id}`}>
+                {repo.name}
+              </h2>{' '}
+              <p class="dk-hub__desc ok-repo__desc">{repo.description}</p>
+              <p class="ok-repo__links">
+                {repo.docs && (
+                  <a class="ok-repo__link" href={repo.docs}>
+                    Documentation<span class="sr-only"> for {repo.name}</span>
+                  </a>
+                )}
+                <a class="ok-repo__link" href={repo.github}>
+                  GitHub repository<span class="sr-only"> of {repo.name}</span>
+                </a>
+              </p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</StarlightPage>

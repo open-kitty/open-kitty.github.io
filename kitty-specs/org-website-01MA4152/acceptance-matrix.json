@@ -1,0 +1,133 @@
+{
+  "mission_slug": "org-website-01MA4152",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Verify FR-001 is satisfied",
+      "proof_type": "built site: dist/index.html is the landing page from .github README (purpose, mission, motto)",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:58:47.716325+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Verify FR-002 is satisfied",
+      "proof_type": "build emits sitemap-index.xml, rss.xml, llms.txt, api/index.json via @open-kitty/doc-toolkit 0.8.3",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:58:52.000691+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "Verify FR-003 is satisfied",
+      "proof_type": "assemble reads .github checkout at build time; .build/ and .github-content/ gitignored; WP02 review",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:58:55.805157+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "Verify FR-004 is satisfied",
+      "proof_type": "values.md body verbatim from CREED.md apart from H1 and links (WP02 review diff)",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:58:59.223012+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Verify FR-005 is satisfied",
+      "proof_type": "governance.md, history.md verbatim from GOVERNANCE.md, HISTORY.md apart from H1 and links (WP02 review diff)",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:02.941367+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Verify FR-006 is satisfied",
+      "proof_type": "content/ways-of-working.md links Wayfinder/OCDD, Open Packs, Charter, governance, S3 (WP04 review cycle 2)",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:06.465819+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Verify FR-007 is satisfied",
+      "proof_type": "content/foundations.md, each idea linked to its source (WP04 review cycle 2)",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:10.034847+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Verify FR-008 is satisfied",
+      "proof_type": "page built and sourced; WP04 review cycle 2",
+      "evidence": null,
+      "pass_fail": "deferred",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:43.517591+00:00",
+      "notes": "TODO: replace with a real acceptance criterion",
+      "deferral_reason": "Awaiting the Operator's approval of the acknowledgements wording and the spec-kitty organisation member list.",
+      "deferral_follow_up": "Operator approves wording and supplies member list; then set doc_status active (close-out)"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Verify FR-009 is satisfied",
+      "proof_type": "dist/ecosystem/index.html: 6 cards with image, description, GitHub and docs links from the YAML catalogue",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:15.568486+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "Verify FR-010 is satisfied",
+      "proof_type": "catalogue tests: missing field, bad URL, duplicate id, unknown key, missing/unreadable/dir image, malformed YAML each fail naming entry or file",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:19.484237+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-011",
+      "description": "Verify FR-011 is satisfied",
+      "proof_type": "ecosystem.astro uses toolkit hub.css dk-hub classes",
+      "evidence": "integrated build of lanes a-e (scratch clone, .github feat/ecosystem-catalogue): npm test 24/24, validate, build 9 pages, reserved-paths OK, built-links OK, axe 0 violations on 8 pages light+dark",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:23.348846+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-012",
+      "description": "Verify FR-012 is satisfied",
+      "proof_type": "workflow steps simulated locally",
+      "evidence": null,
+      "pass_fail": "deferred",
+      "verified_by": "claude",
+      "verified_at": "2026-12-18T07:59:47.306104+00:00",
+      "notes": "TODO: replace with a real acceptance criterion",
+      "deferral_reason": "Deploy happens after merge to main and an owner enabling Pages.",
+      "deferral_follow_up": "After merge: owner enables Pages (GitHub Actions); verify the root and the /<repo>/ sites answer (SC-003)"
+    }
+  ],
+  "negative_invariants": []
+}

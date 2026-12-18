@@ -1,0 +1,65 @@
+/*
+ * Site-local additions to the toolkit's hub cards (hub.css) for the ecosystem
+ * page: a grid of cards, each with an image and two links. Uses --dk-* tokens
+ * only, so it follows the theme in light and dark.
+ */
+.ok-ecosystem__list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+.ok-repo {
+  align-content: start;
+  height: 100%;
+}
+
+.ok-repo__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: var(--dk-radius-md);
+  margin: 0;
+}
+
+.ok-repo .ok-repo__title {
+  margin: var(--dk-space-xs) 0 0;
+  font-size: var(--dk-text-xl);
+}
+
+.ok-repo__desc {
+  margin: 0;
+}
+
+.ok-repo__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dk-space-sm);
+  margin: var(--dk-space-xs) 0 0;
+}
+
+.ok-repo__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-weight: 600;
+}
+
+.ok-repo__link:focus-visible {
+  outline: none;
+  box-shadow: var(--dk-shadow-focus);
+}
+
+/*
+ * A repository card is not itself a link (its two links are), so it must not
+ * look clickable: keep the toolkit's resting card on hover, and let only the
+ * links react.
+ */
+.ok-repo.dk-hub__card:hover {
+  border-color: var(--dk-color-border);
+  background: var(--dk-color-surface-1);
+}
+
+.ok-repo.dk-hub__card:hover .dk-hub__title {
+  text-decoration: none;
+}

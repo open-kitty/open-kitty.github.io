@@ -1,0 +1,15 @@
+version: 1
+repositories:
+  - id: one
+    name: One
+    description: The first repository.
+    image: assets/pic.png
+    image_alt: A picture.
+    github: https://github.com/open-kitty/one
+    docs: https://open-kitty.github.io/one/
+  - id: two
+    name: Two
+    description: No docs site.
+    image: assets/pic.png
+    image_alt: A picture.
+    github: https://github.com/open-kitty/two

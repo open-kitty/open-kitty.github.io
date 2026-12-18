@@ -3,6 +3,13 @@ project:
   slug: open-kitty.github.io
   node_id: b805cd5cee74
   build_id: 515026fb-c4cf-5ac6-9ddd-ac0b18ba95d1
+  path_conventions:
+    software-dev:
+      # This repository is a website: its tests are the build scripts' tests,
+      # and its documentation is the site content (pages authored here; the
+      # foundational pages come from open-kitty/.github at build time).
+      tests: scripts/tests/
+      documentation: content/
 vcs:
   type: git
 agents:
