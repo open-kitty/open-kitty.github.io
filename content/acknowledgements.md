@@ -1,8 +1,8 @@
 ---
 title: Acknowledgements
 description: The initiatives, organisations and people Open Kitty builds on and thanks.
-doc_status: draft
-updated: 2026-12-18T00:00:00Z
+doc_status: active
+updated: 2026-12-18T10:20:00Z
 kind: Reference
 ---
 

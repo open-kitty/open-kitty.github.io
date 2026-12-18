@@ -121,6 +121,30 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-12-18T10:18:26.122191Z",
+      "decision_id": "01MA4AHZEATXEZ0XPWTAA0N6HW",
+      "final_answer": "Publish now; member list later",
+      "input_key": "acknowledgements_publish_before_members",
+      "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+      "mission_slug": "org-website-01MA4152",
+      "opened_by": "cli",
+      "options": [
+        "Publish now; member list later",
+        "Wait for the list",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Publish the acknowledgements page before the spec-kitty organisation member list arrives?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T10:18:27.824960Z",
+      "resolved_by": null,
+      "slot_key": "specify.acknowledgements.publish_before_members",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
