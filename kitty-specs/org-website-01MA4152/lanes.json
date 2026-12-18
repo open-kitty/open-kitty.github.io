@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "mission_slug": "org-website-01MA4152",
+  "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+  "mission_branch": "kitty/mission-org-website-01MA4152",
+  "target_branch": "mission/org-website",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        ".gitignore",
+        ".npmrc",
+        "astro.config.mjs",
+        "package-lock.json",
+        "package.json",
+        "src/content.config.ts",
+        "src/navigation.mjs",
+        "src/pages/api/**",
+        "src/pages/llms.txt.ts",
+        "src/pages/rss.xml.ts",
+        "tsconfig.json"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "scripts/assemble.mjs",
+        "scripts/pages.manifest.mjs",
+        "scripts/rewrite.mjs",
+        "scripts/tests/assemble.test.mjs",
+        "scripts/tests/fixtures/github/**"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell",
+        "artifact-rendering",
+        "dashboard",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-d",
+      "wp_ids": [
+        "WP04"
+      ],
+      "write_scope": [
+        "content/**"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "catalogue/ecosystem.yaml",
+        "scripts/catalogue.mjs",
+        "scripts/tests/catalogue.test.mjs",
+        "scripts/tests/fixtures/catalogue/**",
+        "src/pages/ecosystem.astro",
+        "src/styles/ecosystem.css"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "app-shell"
+      ],
+      "depends_on_lanes": [
+        "lane-b"
+      ],
+      "parallel_group": 2
+    },
+    {
+      "lane_id": "lane-e",
+      "wp_ids": [
+        "WP05"
+      ],
+      "write_scope": [
+        ".github/workflows/site.yml",
+        "README.md",
+        "scripts/check-reserved-paths.mjs",
+        "scripts/tests/reserved-paths.test.mjs"
+      ],
+      "predicted_surfaces": [
+        "artifact-rendering"
+      ],
+      "depends_on_lanes": [
+        "lane-b",
+        "lane-c"
+      ],
+      "parallel_group": 3
+    }
+  ],
+  "computed_at": "2026-12-18T07:35:29.228369+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "d63d83536688879dd094d43815e9c5acd7785692"
+}

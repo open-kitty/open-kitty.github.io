@@ -1,0 +1,189 @@
+{
+  "event_count": 55,
+  "last_event_id": "01MA42NWV9JDH228M22V43YYBG",
+  "materialized_at": "2026-12-18T08:00:45.930039+00:00",
+  "mission_number": "1",
+  "mission_slug": "org-website-01MA4152",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 5,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "claude::reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude::frontend-freddy",
+      "lane": "done",
+      "last_event_id": "01MA42NQEH619GPZW5JY2QNWS8",
+      "last_transition_at": "2026-12-18T08:00:40.401856+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Scaffold builds from a clean npm ci; smoke build emits index, sitemap, rss, llms.txt, api",
+        "Review cycle 1 addressed: catalog collections, .gitignore dedup, sidebar per T002",
+        "Review cycle 2 passed: bibliography and tools collections registered per guide step 4 (empty src/data catalogs; out-of-map files accepted: on WP01's src/ authoritative surface, no other WP owns src/data, reason in commit 60049d6); .gitignore adds only the site-build block vs merge-base; sidebar matches T002; pins equal Wayfinder; base '' in both places; no token in .npmrc; all 8 scripts declared (I1); no /<repo> base. npm ci + build verified with stub .build/docs; only broken built link is /ecosystem/ (WP03/WP05). Non-blocking: build warns that bibliography/tools collections are empty."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/org-website-01MA4152/tasks/WP01-site-scaffold/review-cycle-2.md",
+        "reference": "review-cycle://org-website-01MA4152/WP01-site-scaffold/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 13592,
+      "shell_pid_created_at": "1797579599.75",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done"
+      }
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "claude::reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude::node-norris",
+      "lane": "done",
+      "last_event_id": "01MA42NRVRS2XPMMS9THSK2B7K",
+      "last_transition_at": "2026-12-18T08:00:41.848937+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "6/6 tests; against the real .github checkout: 4 pages valid, links resolve",
+        "Review passed: npm test 6/6; assemble against real open-kitty/.github + npm run validate pass (4 files valid); creed/governance/history bodies verbatim apart from dropped H1 and rewritten links; collision and missing-source fail loud; owned files only, clean merge. Anti-pattern checklist 1-8 PASS. Non-blocking: rewriteBody protects only column-0 backtick fences (tilde/indented fences and inline code are rewritten); root-relative and reference-style links are not handled; catalogue.mjs is loaded only when present, so its absence after WP03 lands would silently yield an empty hub, and the buildCatalogue({file,imageRoot,publicDir}) contract is implied by assemble.mjs but not written into WP03; copyTree silently tolerates a missing content/; manifest omits sidebarOrder (justified by the hand-written sidebar in plan.md)."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "feedback_path": "kitty-specs/org-website-01MA4152/tasks/WP02-content-assembly/review-cycle-1.md",
+        "reference": "review-cycle://org-website-01MA4152/WP02-content-assembly/review-cycle-1.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 23676,
+      "shell_pid_created_at": "1797579797.17",
+      "subtasks": {
+        "T005": "done",
+        "T006": "done",
+        "T007": "done",
+        "T008": "done",
+        "T009": "done"
+      }
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "claude::reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude::frontend-freddy",
+      "lane": "done",
+      "last_event_id": "01MA42NV4E5FNG2MF0MXWBDNGY",
+      "last_transition_at": "2026-12-18T08:00:44.174669+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "17/17 tests; real build: 6 cards, images 17-26 KB, built links OK, axe 0 violations light/dark; .github companion commit prepared locally on open-kitty/.github feat/ecosystem-catalogue",
+        "Review cycle 1 addressed: FR-010 unreadable-image/dir/YAML errors name entry or file (tests added), --dk tokens only, no card hover, Wayfinder alt",
+        "Review cycle 2 passed: FR-010 gap closed (sharp failures rethrown naming repositories[i] (<id>), directories rejected by isFile, malformed YAML names the file) with 3 new tests (npm test 20/20); assemble+build+check:built-links OK; 6 WebP 640x320 at 16.9-25.7 KB (NFR-001); axe 0 violations on /ecosystem/ and / light+dark, no nested anchors, 6 non-empty alts, 12 named links (NFR-002); --dk-* tokens only; non-link card hover neutralised (verified computed styles); companion commit ba4d17a on feat/ecosystem-catalogue equals draft minus DRAFT note, unpushed. Anti-pattern checklist 1-8 PASS. Coordination: scripts/assemble.mjs catalogue hook is WP02-owned and untouched; WP05 depends on WP03."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/org-website-01MA4152/tasks/WP03-ecosystem-hub/review-cycle-2.md",
+        "reference": "review-cycle://org-website-01MA4152/WP03-ecosystem-hub/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 12509,
+      "shell_pid_created_at": "1797580211.3",
+      "subtasks": {
+        "T010": "done",
+        "T011": "done",
+        "T012": "done",
+        "T013": "done"
+      }
+    },
+    "WP04": {
+      "actor": "merge",
+      "agent": "claude::reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude::comms-cleo",
+      "lane": "done",
+      "last_event_id": "01MA42NT07MVY7GA8BVFVV4ZN1",
+      "last_transition_at": "2026-12-18T08:00:43.015250+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Frontmatter valid; github.com and sociocracy30.org links not checkable through this proxy (Priivacy-ai, robertDouglass, stijn-dejongh, quickstart verified earlier by fetch)",
+        "Review cycle 1 addressed (sourcing, placeholder, by-reference rewording, freedom-with-responsibility, motto link)",
+        "Review cycle 2 passed: all four cycle-1 findings addressed. The for-profit wording is now sourced to the Operator's own ruling; the members placeholder is visible; the creed text is rewritten with links, leaving only the marked OCDD quotation and the motto verbatim; foundations has a Freedom with responsibility section and the motto is linked. Frontmatter is valid and every anchor exists in the .github sources (incl. /#how-we-want-to-work, /values/#put-the-creed-into-practice). Pages stay doc_status draft pending the Operator's wording and list approval (C-005, SC-004). The members list, the HumanLayer choice and DK_PUBLISH_DRAFTS remain open for the Operator and WP05."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/org-website-01MA4152/tasks/WP04-site-pages/review-cycle-2.md",
+        "reference": "review-cycle://org-website-01MA4152/WP04-site-pages/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 5133,
+      "shell_pid_created_at": "1797580056.38",
+      "subtasks": {
+        "T014": "done",
+        "T015": "done",
+        "T016": "done"
+      }
+    },
+    "WP05": {
+      "actor": "merge",
+      "agent": "claude::reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01MA42NWV9JDH228M22V43YYBG",
+      "last_transition_at": "2026-12-18T08:00:45.930039+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Workflow steps simulated locally: 21/21 tests, assemble (draft fallback), validate, build, reserved paths OK, built links OK",
+        "Review cycle 1 addressed: fail-closed CLI, simple reserved, README drafts wording, timeouts; 24/24 tests",
+        "Review cycle 2 passed. All three cycle-1 findings are fixed and verified. (1) README.md:17 now states correctly that DK_PUBLISH_DRAFTS=off alone breaks the build and gives the approval/active path; the decision is still the Operator's. (2) 'simple' is reserved, and a fake dist/simple gives rc=1. (3) The check fails closed through a path with a space and through a symlink (rc=1), and a bad catalogue or a missing dist gives rc=1. Workflow steps rerun on the fallback path: npm test 24/24, then assemble, validate, build, the reserved-path check and the built-link check all pass in 18s (NFR-004). A fake dist/wayfinder fails the check. Security unchanged: least-privilege permissions, SHA pins match open-packs, persist-credentials false, deploy only on non-PR main, concurrency group pages. Non-blocking: the OK_RESERVED_PATHS_NO_CLI env opt-out would skip the gate if it were ever set in CI (it is not), and the tests leave mkdtemp directories in os.tmpdir. README.md is owned by WP05 alone."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/org-website-01MA4152/tasks/WP05-ci-deploy/review-cycle-2.md",
+        "reference": "review-cycle://org-website-01MA4152/WP05-ci-deploy/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 25233,
+      "shell_pid_created_at": "1797580578.13",
+      "subtasks": {
+        "T017": "done",
+        "T018": "done",
+        "T019": "done"
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "entries": [
+    {
+      "created_at": "2026-12-18T07:34:16.501219Z",
+      "decision_id": "01MA415CNNJGV5GB57VCKQQT96",
+      "final_answer": "Catalogue in open-kitty/.github; new pages (ways of working, foundations, acknowledgements) in the site repository. (Operator, relayed 2026-12-18.)",
+      "input_key": "content_home",
+      "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+      "mission_slug": "org-website-01MA4152",
+      "opened_by": "cli",
+      "options": [
+        "In open-kitty/.github",
+        "In open-kitty.github.io",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": true,
+      "question": "Where should the new content live: the ecosystem catalogue (YAML) and the new pages (ways of working, acknowledgements)?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T07:34:18.800472Z",
+      "resolved_by": null,
+      "slot_key": "specify.content.authority",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-18T07:34:20.975255Z",
+      "decision_id": "01MA415H1FA0SSPDT6M8XHNKR5",
+      "final_answer": "Pull the .github files in where able; otherwise reformat them to doc-kitty standards. The .github pages are foundational guidance, not necessarily the site content; some semi-duplication is acceptable. (Operator, relayed 2026-12-18.)",
+      "input_key": "foundation_rendering",
+      "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+      "mission_slug": "org-website-01MA4152",
+      "opened_by": "cli",
+      "options": [
+        "Render the .github files at build time",
+        "Summaries linking to .github",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": true,
+      "question": "How should the values, governance and history pages appear on the site?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T07:34:23.278918Z",
+      "resolved_by": null,
+      "slot_key": "specify.content.rendering",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-18T07:34:25.745532Z",
+      "decision_id": "01MA415NPHWB448YH3YTP11B60",
+      "final_answer": "Name Priivacy.ai (spelling verified on GitHub) and Robert Douglass for the original Spec Kitty. (Operator, relayed 2026-12-18.)",
+      "input_key": "original_company_credit",
+      "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+      "mission_slug": "org-website-01MA4152",
+      "opened_by": "cli",
+      "options": [
+        "Keep it unnamed",
+        "Name it",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": true,
+      "question": "How should the acknowledgements page credit the original company?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T07:34:28.932379Z",
+      "resolved_by": null,
+      "slot_key": "specify.acknowledgements.company",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    },
+    {
+      "created_at": "2026-12-18T07:34:31.075706Z",
+      "decision_id": "01MA415TX3SX021ARJCTMT2Z0F",
+      "final_answer": "Name GitHub Spec Kit; Priivacy.ai and Robert Douglass; the Operator (Stijn Dejongh) for the doctrine foundations via the agent-augmented development quickstart. Credit the Spec Kitty / Open Kitty community contributors via each repository's contributors page; name individually only the members of the spec-kitty GitHub organisation (list from the Operator, a close-out item). Operator approves wording before publication. (Operator, relayed 2026-12-18.)",
+      "input_key": "acknowledged_predecessors",
+      "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+      "mission_slug": "org-website-01MA4152",
+      "opened_by": "cli",
+      "options": [
+        "GitHub Spec Kit",
+        "Priivacy.ai and Robert Douglass",
+        "Agent-augmented development quickstart",
+        "Community contributors",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": true,
+      "question": "Which predecessors and contributors should the acknowledgements page credit?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T07:34:33.376575Z",
+      "resolved_by": null,
+      "slot_key": "specify.acknowledgements.scope",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
+    }
+  ],
+  "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+  "version": 1
+}

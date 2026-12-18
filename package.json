@@ -1,0 +1,29 @@
+{
+  "name": "open-kitty-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Open Kitty organisation site at https://open-kitty.github.io/, built with the published @open-kitty/doc-toolkit from the content of open-kitty/.github and this repository's content/ tree.",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "assemble": "node scripts/assemble.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"scripts/tests/*.test.mjs\"",
+    "validate": "dockitty-validate-frontmatter .build/docs --astro-config astro.config.mjs && dockitty-check-links .build/docs --astro-config astro.config.mjs",
+    "check:built-links": "dockitty-assert-no-broken-links dist --site https://open-kitty.github.io",
+    "check:reserved-paths": "node scripts/check-reserved-paths.mjs dist"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.3",
+    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/starlight": "0.42.6",
+    "@open-kitty/doc-toolkit": "0.8.3",
+    "astro": "7.4.0",
+    "sharp": "0.34.5",
+    "yaml": "2.8.1"
+  }
+}
