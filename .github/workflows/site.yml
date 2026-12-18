@@ -48,8 +48,10 @@ jobs:
       packages: read
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
-      # While the pages are drafts they are published as noindex pages.
-      DK_PUBLISH_DRAFTS: 'on'
+      # Drafts are not published content: a page with doc_status: draft is left out
+      # of the site. A sidebar entry that links an unpublished page fails the build,
+      # which is a real inconsistency to resolve, not a reason to publish the draft.
+      DK_PUBLISH_DRAFTS: 'off'
     steps:
       - name: Checkout the site
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0

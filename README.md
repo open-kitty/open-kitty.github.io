@@ -14,7 +14,9 @@ The site is built with [Doc Kitty](https://github.com/open-kitty/doc-kitty) (`@o
 
 To change the foundational pages or the list of repositories, edit open-kitty/.github. The site picks the change up on its next build: daily, on every push to `main`, or through **Actions → Site → Run workflow**.
 
-Pages marked `doc_status: draft` are published as `noindex` pages, because the workflow sets `DK_PUBLISH_DRAFTS: 'on'`. Setting it to `'off'` is not enough to hide them: the hand-written sidebar in `src/navigation.mjs` links every page, and the build fails on a sidebar slug whose page is left out. The intended path is to mark a page `doc_status: active` once its wording is approved. To hide a draft instead, remove its sidebar entry as well as setting `'off'`.
+Pages marked `doc_status: draft` are not published: the workflow sets `DK_PUBLISH_DRAFTS: 'off'`. A page goes live when its wording is approved and it is marked `doc_status: active`. If the hand-written sidebar (`src/navigation.mjs`) links a draft page, the build fails; add the sidebar entry when the page is approved. For a local preview that includes drafts, run the build with `DK_PUBLISH_DRAFTS=on`.
+
+The committed Spec Kitty files (`.kittify/`, `.claude/`, `kitty-specs/`) are the record of how this site was built with Spec Kitty. They hold no credentials and no machine-specific settings: the host-derived `node_id` and `build_id` and the generating machine's `environment` block are left out (see open-kitty/spec-kitty#7907). Spec Kitty regenerates them locally if it needs them; do not commit them.
 
 ### Add a repository to the ecosystem page
 

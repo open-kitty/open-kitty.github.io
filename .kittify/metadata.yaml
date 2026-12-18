@@ -12,7 +12,3 @@ spec_kitty:
     event_log_authority: true
     ownership_manifest: true
     thin_shims: true
-environment:
-  python_version: 3.13.18
-  platform: linux
-  platform_version: Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39
