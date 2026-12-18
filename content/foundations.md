@@ -1,8 +1,8 @@
 ---
 title: Philosophical foundations
 description: The ideas Open Kitty stands on, each with a pointer to where we develop it.
-doc_status: draft
-updated: 2026-12-18T00:00:00Z
+doc_status: active
+updated: 2026-12-18T09:30:00Z
 kind: Explanation
 ---
 

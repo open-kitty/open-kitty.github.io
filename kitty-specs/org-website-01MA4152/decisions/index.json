@@ -97,6 +97,30 @@
       "status": "resolved",
       "step_id": null,
       "summary_json": null
+    },
+    {
+      "created_at": "2026-12-18T10:02:40.800371Z",
+      "decision_id": "01MA49N490CN8KMAED2V5MH8CA",
+      "final_answer": "Approve; keep Common Docs and S3; omit HumanLayer",
+      "input_key": "acknowledgements_wording_approval",
+      "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
+      "mission_slug": "org-website-01MA4152",
+      "opened_by": "cli",
+      "options": [
+        "Approve; keep Common Docs and S3; omit HumanLayer",
+        "Request changes",
+        "Other"
+      ],
+      "origin_flow": "specify",
+      "other_answer": false,
+      "question": "Does the Operator approve the wording of the ways-of-working, foundations and acknowledgements pages, and which optional credits stay?",
+      "rationale": null,
+      "resolved_at": "2026-12-18T10:02:43.211627Z",
+      "resolved_by": null,
+      "slot_key": "specify.acknowledgements.wording_approval",
+      "status": "resolved",
+      "step_id": null,
+      "summary_json": null
     }
   ],
   "mission_id": "01MA4152EYGYJS4591Y3W4WJMC",
