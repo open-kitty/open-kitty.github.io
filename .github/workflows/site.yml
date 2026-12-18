@@ -77,21 +77,15 @@ jobs:
       - name: Unit tests
         run: npm test
       - name: Assemble the docs tree and the ecosystem catalogue
-        # The catalogue belongs in open-kitty/.github (ecosystem.yaml). Until it is
-        # there, the draft in this repository is used.
-        run: |
-          if [ -f .github-content/ecosystem.yaml ]; then
-            npm run assemble -- --source .github-content
-          else
-            echo "::notice::open-kitty/.github has no ecosystem.yaml yet; using catalogue/ecosystem.yaml"
-            npm run assemble -- --source .github-content --catalogue catalogue/ecosystem.yaml
-          fi
+        # The catalogue is open-kitty/.github's ecosystem.yaml. A missing or
+        # invalid catalogue fails the build, naming the problem.
+        run: npm run assemble -- --source .github-content
       - name: Validate frontmatter and source links
         run: npm run validate
       - name: Build
         run: npm run build
       - name: Check no path shadows a project site
-        run: node scripts/check-reserved-paths.mjs dist --catalogue .github-content/ecosystem.yaml --catalogue catalogue/ecosystem.yaml
+        run: node scripts/check-reserved-paths.mjs dist --catalogue .github-content/ecosystem.yaml
       - name: Check links in the built site
         run: npm run check:built-links
       - name: Upload the Pages artifact

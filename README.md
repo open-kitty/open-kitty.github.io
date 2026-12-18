@@ -16,8 +16,6 @@ To change the foundational pages or the list of repositories, edit open-kitty/.g
 
 Pages marked `doc_status: draft` are published as `noindex` pages, because the workflow sets `DK_PUBLISH_DRAFTS: 'on'`. Setting it to `'off'` is not enough to hide them: the hand-written sidebar in `src/navigation.mjs` links every page, and the build fails on a sidebar slug whose page is left out. The intended path is to mark a page `doc_status: active` once its wording is approved. To hide a draft instead, remove its sidebar entry as well as setting `'off'`.
 
-`catalogue/ecosystem.yaml` is the draft of the catalogue for open-kitty/.github. The build uses it only while open-kitty/.github has no `ecosystem.yaml`, and it should be removed once that file exists there.
-
 ### Add a repository to the ecosystem page
 
 Add an entry to `ecosystem.yaml` in open-kitty/.github:
@@ -46,7 +44,7 @@ The toolkit is published on GitHub Packages, which needs a token with `read:pack
 ```sh
 git clone https://github.com/open-kitty/.github .github-content    # the content (gitignored)
 npm ci
-npm run assemble        # add: -- --catalogue catalogue/ecosystem.yaml   while .github has none
+npm run assemble        # reads .github-content/ (content and ecosystem.yaml)
 npm run validate        # frontmatter and links in the assembled tree
 npm run dev             # or: npm run build && npm run preview
 npm test                # unit tests for the assembly and the catalogue
