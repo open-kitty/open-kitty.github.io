@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
-import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.ts';
+import { openKittyTheme } from '@open-kitty/design/doc-kitty';
 import { DOCS_DIR, sidebar } from './src/navigation.mjs';
 
 // The organisation site is served at the root of open-kitty.github.io, so BASE is
@@ -23,7 +23,8 @@ export default defineConfig({
     // Written by scripts/assemble.mjs; MUST equal the loader base in src/content.config.ts.
     docsDir: DOCS_DIR,
     sidebar,
-    theme: { extends: specKittyTheme },
+    // The Open Kitty look (@open-kitty/design): the shield as logo and favicon, and its typefaces.
+    theme: openKittyTheme,
     markua: true,
     print: true,
     githubAlerts: true,
