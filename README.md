@@ -1,5 +1,7 @@
 # open-kitty.github.io
 
+<img src=".github/assets/readme-banner.png" alt="A group of cats warmly welcome a newcomer to an illuminated guildhall workshop, with the title Open Kitty and the Open Kitty shield." width="100%">
+
 Public docsite and entrypoint for the Open Kitty Organization, containing references to the technical ecosystem, and an organizational description: **<https://open-kitty.github.io/>**.
 
 The site is built with [Doc Kitty](https://github.com/open-kitty/doc-kitty) (`@open-kitty/doc-toolkit`, Astro + Starlight).
@@ -31,7 +33,10 @@ Add an entry to `ecosystem.yaml` in open-kitty/.github:
     image_alt: What the image shows.
     github: https://github.com/open-kitty/my-repo
     docs: https://open-kitty.github.io/my-repo/                     # optional
+    status: incubating              # optional: incubating or preserved-research
 ```
+
+Leave `status` out for the principal repositories: they form the page's main grid. An `incubating` or `preserved-research` repository is shown in its own section, under the text that says where it stands, and its card names the status.
 
 The build validates every entry. A missing field, a malformed URL or a missing image fails it with a message naming the entry. The image is resized to a WebP of at most 100 KB.
 
@@ -61,3 +66,7 @@ The project sites under `https://open-kitty.github.io/<repository>/` are deploye
 ## Planning
 
 This site was built as the Spec Kitty mission `org-website-01MA4152`; see [`kitty-specs/`](kitty-specs/).
+
+## Banner
+
+The banner at the top of this README (`.github/assets/readme-banner.png`) is Open Kitty artwork by K3::Wayfarer, © the Open Kitty contributors, all rights reserved; it is not covered by this repository's licence. The shield in it is the Open Kitty shield, by the Open Kitty contributors, CC BY 4.0; the licence covers the artwork, not the Open Kitty name or mark, and does not permit implying affiliation or endorsement (see [the artwork index](https://github.com/open-kitty/.github/blob/main/assets/README.md)). The reference copy is in [open-kitty/.github](https://github.com/open-kitty/.github/tree/main/assets/repositories/open-kitty.github.io).
