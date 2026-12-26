@@ -1,0 +1,71 @@
+---
+/*
+ * One grid of ecosystem repository cards (src/pages/ecosystem.astro renders a
+ * grid per status). Styled with the toolkit's hub card classes. A repository
+ * card has two destinations (GitHub and the documentation site), so the card is
+ * not one card-wide link: it holds two sibling links, each naming the
+ * repository. A card with a status names it above the title, so the card says
+ * where the repository stands even when read on its own.
+ */
+export interface Repository {
+  id: string;
+  name: string;
+  description: string;
+  image: string;
+  image_alt: string;
+  width: number;
+  height: number;
+  github: string;
+  docs?: string;
+  status?: 'incubating' | 'preserved-research';
+}
+
+interface Props {
+  repositories: Repository[];
+  label: string;
+  /** 2 for the principal grid; 3 for a grid inside a section with its own h2. */
+  level?: 2 | 3;
+}
+
+const STATUS_LABEL = { incubating: 'Incubating', 'preserved-research': 'Preserved research' } as const;
+const { repositories, label, level = 2 } = Astro.props;
+const Heading = level === 3 ? 'h3' : 'h2';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="dk-hub ok-ecosystem" aria-label={label}>
+  <ul class="dk-hub__list ok-ecosystem__list" role="list">
+    {
+      repositories.map((repo) => (
+        <li class="dk-hub__item">
+          <article class="dk-hub__card ok-repo" aria-labelledby={`repo-${repo.id}`}>
+            <img
+              class="ok-repo__image"
+              src={`${base}${repo.image}`}
+              alt={repo.image_alt}
+              width={repo.width}
+              height={repo.height}
+              loading="lazy"
+              decoding="async"
+            />
+            {repo.status && <p class="ok-repo__status">{STATUS_LABEL[repo.status]}</p>}
+            <Heading class="dk-hub__title ok-repo__title" id={`repo-${repo.id}`}>
+              {repo.name}
+            </Heading>{' '}
+            <p class="dk-hub__desc ok-repo__desc">{repo.description}</p>
+            <p class="ok-repo__links">
+              {repo.docs && (
+                <a class="ok-repo__link" href={repo.docs}>
+                  Documentation<span class="sr-only"> for {repo.name}</span>
+                </a>
+              )}
+              <a class="ok-repo__link" href={repo.github}>
+                GitHub repository<span class="sr-only"> of {repo.name}</span>
+              </a>
+            </p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -20,6 +20,17 @@ test('a valid catalogue passes, docs optional', () => {
   assert.equal(out.length, 2);
 });
 
+test('status is optional and keeps its value', () => {
+  const out = validateCatalogue(
+    { version: 1, repositories: [entry(), entry({ id: 'two', status: 'incubating' }), entry({ id: 'three', status: 'preserved-research' })] },
+    exists,
+  );
+  assert.deepEqual(
+    out.map((e) => e.status),
+    [undefined, 'incubating', 'preserved-research'],
+  );
+});
+
 for (const [name, data, pattern] of [
   ['missing field', { version: 1, repositories: [entry({ image_alt: '' })] }, /repositories\[0\] \(one\): "image_alt" is required/],
   ['bad github URL', { version: 1, repositories: [entry({ github: 'http://example.org' })] }, /\(one\): "github" must be/],
@@ -29,6 +40,7 @@ for (const [name, data, pattern] of [
   ['image escapes', { version: 1, repositories: [entry({ image: '../x.png' })] }, /inside the repository/],
   ['wrong version', { version: 2, repositories: [entry()] }, /version: expected 1/],
   ['empty list', { version: 1, repositories: [] }, /non-empty list/],
+  ['unknown status', { version: 1, repositories: [entry({ status: 'archived' })] }, /\(one\): "status" must be one of incubating, preserved-research/],
 ]) {
   test(`rejects: ${name}`, () => assert.throws(() => validateCatalogue(data, exists), pattern));
 }

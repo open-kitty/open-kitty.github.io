@@ -2,7 +2,7 @@
 title: Acknowledgements
 description: The initiatives, organisations and people Open Kitty builds on and thanks.
 doc_status: active
-updated: 2026-12-18T10:20:00Z
+updated: 2026-12-26T14:45:00Z
 kind: Reference
 ---
 
@@ -12,7 +12,9 @@ Open Kitty is a continuation, not a clean slate. We are proud of what came befor
 
 **GitHub Spec Kit.** Spec Kitty derives from GitHub's [Spec Kit](https://github.com/github/spec-kit), an open-source toolkit for spec-driven development, released under the MIT License. Its history is the first chapter of ours. Source: Spec Kitty's [NOTICE](https://github.com/open-kitty/spec-kitty/blob/main/NOTICE).
 
-**Priivacy.ai and Robert Douglass.** [Robert Douglass](https://github.com/robertDouglass) created the original Spec Kitty, built on Spec Kit, and developed it with [Priivacy.ai](https://github.com/Priivacy-ai). The former company's leadership authorised the transfer of the project repositories to Open Kitty, and the original kitty logo is retained with their permission. Sources: the [Spec Kitty commit history](https://github.com/open-kitty/spec-kitty/commits/main) and [our history](/history/#the-move-to-open-kitty).
+**Priivacy.ai and Robert Douglass.** [Robert Douglass](https://github.com/robertDouglass) created the original Spec Kitty, built on Spec Kit, and developed it with [Priivacy.ai](https://github.com/Priivacy-ai). The former company's leadership authorised the transfer of the project repositories to Open Kitty. Sources: the [Spec Kitty commit history](https://github.com/open-kitty/spec-kitty/commits/main) and [our history](/history/#the-move-to-open-kitty).
+
+The original kitty logo is used with permission of Spec Kitty, Inc.; the basis is held in restricted records.
 
 **The agent-augmented development quickstart.** [Stijn Dejongh](https://github.com/stijn-dejongh) laid the foundations of the doctrine and reusable agent guidance that became Charter in the [agent-augmented development quickstart](https://github.com/sddevelopment-be/quickstart_agent-augmented-development). That work was adapted and developed within Spec Kitty with its collaborators. Sources: [our history](/history/#before-open-kitty) and the quickstart repository.
 

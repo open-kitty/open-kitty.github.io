@@ -63,3 +63,18 @@
 .ok-repo.dk-hub__card:hover .dk-hub__title {
   text-decoration: none;
 }
+
+/* Where a repository stands, named above its title (incubating, preserved research). */
+.ok-repo .ok-repo__status {
+  margin: var(--dk-space-xs) 0 0;
+  font-size: var(--dk-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--dk-color-text-muted);
+}
+
+/* A grid of cards inside a section follows its text with the usual gap. */
+.ok-ecosystem + p,
+p + .ok-ecosystem {
+  margin-top: var(--dk-space-lg);
+}

@@ -15,10 +15,15 @@ import { parse } from 'yaml';
 /** Largest image the hub serves (NFR-001). */
 export const MAX_IMAGE_BYTES = 100 * 1024;
 const IMAGE_WIDTH = 640;
-const FIELDS = ['id', 'name', 'description', 'image', 'image_alt', 'github', 'docs'];
+const FIELDS = ['id', 'name', 'description', 'image', 'image_alt', 'github', 'docs', 'status'];
+/**
+ * Where a repository stands, when it is not one of the principal repositories
+ * (no status): src/pages/ecosystem.astro shows each status in its own section.
+ */
+export const STATUSES = ['incubating', 'preserved-research'];
 const REQUIRED = ['id', 'name', 'description', 'image', 'image_alt', 'github'];
 
-/** @typedef {{ id: string, name: string, description: string, image: string, image_alt: string, github: string, docs?: string }} CatalogueEntry */
+/** @typedef {{ id: string, name: string, description: string, image: string, image_alt: string, github: string, docs?: string, status?: 'incubating' | 'preserved-research' }} CatalogueEntry */
 
 function isUrl(value, prefix) {
   try {
@@ -66,6 +71,9 @@ export function validateCatalogue(data, imageExists) {
     }
     if (entry.docs !== undefined && (typeof entry.docs !== 'string' || !isUrl(entry.docs, 'https://'))) {
       problems.push(`${where}: "docs" must be an https URL`);
+    }
+    if (entry.status !== undefined && !STATUSES.includes(entry.status)) {
+      problems.push(`${where}: "status" must be one of ${STATUSES.join(', ')}`);
     }
     if (typeof entry.image === 'string' && entry.image.trim()) {
       if (entry.image.includes('..') || path.isAbsolute(entry.image)) problems.push(`${where}: "image" must be a path inside the repository`);
