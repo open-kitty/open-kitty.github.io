@@ -20,6 +20,7 @@ export const sidebar = [
       { label: 'Ways of working', slug: 'ways-of-working' },
       { label: 'Foundations', slug: 'foundations' },
       { label: 'Governance', slug: 'governance' },
+      { label: 'Code of Conduct', slug: 'code-of-conduct' },
       { label: 'History', slug: 'history' },
     ],
   },

@@ -2,7 +2,7 @@
 title: Community discussions
 description: Where Open Kitty talks in public. Ask questions, propose ideas, take part in governance, and see how discussions, issues and pull requests fit together.
 doc_status: active
-updated: 2026-12-27T12:00:00Z
+updated: 2026-12-27T14:00:00Z
 kind: Explanation
 ---
 
@@ -42,6 +42,6 @@ People stay accountable for governance decisions. Artificial contributors may he
 
 ## Taking part
 
-A community Code of Conduct is being established with our founding members. Until it is agreed, we ask everyone to take part with respect and good faith. Maintainers may hide, lock or move posts to keep the space useful and safe.
+Our [Code of Conduct](/code-of-conduct/) applies here, as in every Open Kitty space; it also says how to report a problem. Maintainers may hide, lock or move posts to keep the space useful and safe.
 
 You do not need to share every opinion, use every tool or adopt the whole approach to contribute; see [ways of working](/ways-of-working/) and [our creed](/values/#put-the-creed-into-practice).

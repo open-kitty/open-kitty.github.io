@@ -42,6 +42,13 @@ export const pulledPages = [
     description: 'Open Kitty is a continuation, not a clean slate: where we came from, what we learnt, and the move to Open Kitty.',
     kind: 'Explanation',
   },
+  {
+    source: 'CODE_OF_CONDUCT.md',
+    target: 'code-of-conduct.md',
+    title: 'Code of Conduct',
+    description: 'What we expect of everyone who takes part in Open Kitty, what counts as harassment, and how to report it.',
+    kind: 'Reference',
+  },
 ];
 
 /** The repository the pulled pages come from, for links to files that are not pulled in. */
