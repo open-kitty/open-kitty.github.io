@@ -2,7 +2,7 @@
 title: Ways of working
 description: How Open Kitty works, in brief, with pointers to where each practice is developed in full.
 doc_status: active
-updated: 2026-12-18T09:30:00Z
+updated: 2026-12-27T12:00:00Z
 kind: Explanation
 ---
 
@@ -37,3 +37,5 @@ OCDD in three lines, as Wayfinder states it:
 > Be flexible about execution.
 
 You can contribute without taking on the whole approach or the whole toolchain; see [the creed](/values/#put-the-creed-into-practice).
+
+To ask a question, propose an idea or take part in a decision, join the [community discussions](/community/).
