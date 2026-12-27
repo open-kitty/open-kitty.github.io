@@ -12,6 +12,7 @@ export const DOCS_DIR = '.build/docs';
 export const sidebar = [
   { label: 'Home', slug: '' },
   { label: 'Ecosystem', link: '/ecosystem/' },
+  { label: 'Community', slug: 'community' },
   {
     label: 'About',
     items: [
@@ -24,3 +25,6 @@ export const sidebar = [
   },
   { label: 'Acknowledgements', slug: 'acknowledgements' },
 ];
+
+/** The organisation's public discussions: the community's forum (see content/community.md). */
+export const DISCUSSIONS_URL = 'https://github.com/orgs/open-kitty/discussions';

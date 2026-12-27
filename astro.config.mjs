@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 import { openKittyTheme } from '@open-kitty/design/doc-kitty';
-import { DOCS_DIR, sidebar } from './src/navigation.mjs';
+import { DISCUSSIONS_URL, DOCS_DIR, sidebar } from './src/navigation.mjs';
 
 // The organisation site is served at the root of open-kitty.github.io, so BASE is
 // '' (not '/': see the toolkit's note on redirect targets). Project sites keep
@@ -23,6 +23,9 @@ export default defineConfig({
     // Written by scripts/assemble.mjs; MUST equal the loader base in src/content.config.ts.
     docsDir: DOCS_DIR,
     sidebar,
+    // A header link to the forum: Starlight shows it beside the search on wide
+    // screens and at the foot of the mobile menu, next to the sidebar's Community entry.
+    social: [{ icon: 'comment-alt', label: 'Community discussions', href: DISCUSSIONS_URL }],
     // The Open Kitty look (@open-kitty/design): the shield as logo and favicon, and its typefaces.
     theme: openKittyTheme,
     markua: true,
