@@ -32,5 +32,21 @@ export default defineConfig({
     print: true,
     githubAlerts: true,
     indexBasename: ['README'],
+    // Page comments (toolkit 0.10.0, ADR-0094): a giscus thread after each published page,
+    // stored in this repository's Discussions, the org hub every Open Kitty site shares.
+    // Each site keeps the default `specific` mapping and prefixes its terms with its own
+    // repository name; giscus loads only when the reader presses "Load comments".
+    feedback: {
+      comments: {
+        provider: 'giscus',
+        giscus: {
+          repo: 'open-kitty/open-kitty.github.io',
+          repoId: 'R_kgDOWYIjyQ',
+          category: 'Page comments',
+          categoryId: 'DIC_kwDOWYIjyc4DOf2R',
+          termPrefix: 'open-kitty.github.io:',
+        },
+      },
+    },
   }),
 });
