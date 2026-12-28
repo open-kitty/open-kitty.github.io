@@ -406,3 +406,16 @@ Every performer reads this section. The Doc Kitty performer owns the final shape
 | --- | --- |
 | **#565** | **Point at the body.** On an index page that has a README body, "This page as data", OKF, links the body page (`<id>.md`). A hub with no body keeps the listing. ADR-0099 records this. |
 | **DCO** | **The Lab lander adds the Operator's `Signed-off-by` when it lands Doc Kitty's commits.** The performers do not certify on his behalf. |
+
+### 2.13 Operator ruling on width (28 December 2026, after PR B)
+
+Reading pages stay at 36rem, from Open Kitty Design 0.2.0. The homepage and the ecosystem catalogue keep Doc Kitty's 60rem column, as site PR B (#24) ships them.
+
+Measured at 1440 px:
+
+| Width | Pixels | Characters per line |
+| --- | --- | --- |
+| 36rem | 576 | about 78 |
+| 60rem | 816 (the frame limits it) | about 104 |
+
+The homepage's body sections, at about 109 characters per line, were accepted as they are.
