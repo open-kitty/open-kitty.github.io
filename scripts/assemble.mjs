@@ -21,8 +21,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { feedbackFor, noteFor } from './discussion-routes.mjs';
 import { pulledPages, SOURCE_REPO_BLOB } from './pages.manifest.mjs';
 import { dropFirstH1, frontmatter, rewriteBody, routeOf } from './rewrite.mjs';
+
+/** This repository on GitHub, where a page in content/ is changed. */
+const SITE_REPO_BLOB = 'https://github.com/open-kitty/open-kitty.github.io/blob/main/';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -48,6 +52,28 @@ function copyTree(from, to) {
     written.push(rel.split(path.sep).join('/'));
   }
   return written;
+}
+
+/**
+ * Give an authored page its discussion route (scripts/discussion-routes.mjs): the
+ * `feedback` frontmatter and the note at the end. A routed page must not set
+ * `feedback` itself, so that the route has one home.
+ *
+ * @param {string} file the written page
+ * @param {string} target its path under the docs tree
+ */
+function routeAuthored(file, target) {
+  const feedback = feedbackFor(target);
+  if (!feedback) return;
+  const text = fs.readFileSync(file, 'utf8');
+  const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!match) throw new Error(`[assemble] content/${target} has no frontmatter to carry its discussion route`);
+  if (/^feedback:/m.test(match[1])) {
+    throw new Error(`[assemble] content/${target} sets feedback; its route belongs in scripts/discussion-routes.mjs`);
+  }
+  const head = `---\n${match[1]}\nfeedback: ${JSON.stringify(feedback)}\n---\n`;
+  const body = text.slice(match[0].length).replace(/\s*$/, '\n');
+  fs.writeFileSync(file, head + body + noteFor(target, { source: `${SITE_REPO_BLOB}content/${target}` }));
 }
 
 /**
@@ -87,9 +113,14 @@ export async function assemble({ source, content, out, publicDir, catalogue, now
       updated: lastCommitDate(source, page.source) ?? now.toISOString(),
       kind: page.kind,
       resource: SOURCE_REPO_BLOB + page.source,
+      feedback: feedbackFor(page.target),
     });
-    fs.writeFileSync(path.join(docs, page.target), fm + body);
+    const note = noteFor(page.target, { source: SOURCE_REPO_BLOB + page.source });
+    fs.writeFileSync(path.join(docs, page.target), fm + (note ? body.replace(/\s*$/, '\n') + note : body));
   }
+
+  // After the collision checks above: an authored page that clashes is refused first.
+  for (const target of authored) routeAuthored(path.join(docs, target), target);
 
   // The ecosystem catalogue step (scripts/catalogue.mjs) runs when that module is
   // present. It validates the catalogue, derives the hub images and writes the

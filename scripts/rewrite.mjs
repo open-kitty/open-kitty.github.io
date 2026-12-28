@@ -64,6 +64,7 @@ export function rewriteBody(body, source, routes, blobBase, onAsset) {
 export function frontmatter(fields) {
   const lines = Object.entries(fields)
     .filter(([, v]) => v !== undefined && v !== null && v !== '')
-    .map(([k, v]) => `${k}: ${JSON.stringify(String(v))}`);
+    // An object (a page's `feedback` route) is written as JSON, which is YAML too.
+    .map(([k, v]) => `${k}: ${JSON.stringify(typeof v === 'object' ? v : String(v))}`);
   return `---\n${lines.join('\n')}\n---\n\n`;
 }
