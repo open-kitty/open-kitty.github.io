@@ -17,11 +17,10 @@ Open Kitty's public square is [GitHub Discussions for the Open Kitty organisatio
 | --- | --- |
 | Announcements | News from the maintainers: releases, decisions, changes to how we work. Only maintainers start these; everyone can reply. |
 | Q&A | Questions about using the tools, the packs or the ways of working. Mark the answer that helped you. |
-| Ideas | Proposals and suggestions that are not yet ready to become an issue. |
+| Ideas | Proposals and suggestions that are not yet ready to become an issue. Candidate designs from [Wayfinder](https://open-kitty.github.io/wayfinder/design/)'s design studio are discussed here too, one discussion per design; a design discussed here is a candidate, not a decision. |
 | Governance | Proposals and objections about how we organise and decide, under [how we govern ourselves](/governance/). |
 | Show and tell | What you built, measured or learnt with Open Kitty. Research notes are welcome. |
 | General | Anything else that belongs to the community. |
-| System Design | Candidate designs from [Wayfinder](https://open-kitty.github.io/wayfinder/design/)'s design studio: one discussion per design article, opened by the maintainers. A design discussed here is a candidate, not a decision. |
 | Page comments | Comments on documentation pages, made from the comments block at the foot of a page. Each page has its own thread; reply here or on the page. |
 
 ## Comments on these pages
@@ -30,7 +29,7 @@ Most pages on this site and on the project sites end with a **Comments** block. 
 
 - comments on an ordinary page go to **Page comments**;
 - comments on the pages about how we govern and what we stand for ([how we govern ourselves](/governance/), [our creed](/values/), [philosophical foundations](/foundations/), [ways of working](/ways-of-working/) and the [Code of Conduct](/code-of-conduct/)) go to **Governance**, so that they reach the people who take part in governance;
-- a Wayfinder design article links its own **System Design** discussion.
+- a Wayfinder design article links its own discussion in **Ideas**, such as [#20](https://github.com/orgs/open-kitty/discussions/20).
 
 A discussion about one of those pages does not change the page or the commitments it records. Each says so at its end, and says where an adopted change is made.
 
