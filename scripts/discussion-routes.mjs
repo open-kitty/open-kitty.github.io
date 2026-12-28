@@ -31,8 +31,8 @@
 export const categories = {
   governance: {
     category: 'Governance',
-    // TODO(Operator): the Governance category's node id from giscus.app (DIC_…).
-    categoryId: 'PENDING_GOVERNANCE_CATEGORY_ID',
+    // From giscus.app, given by the Operator on 28 December 2026.
+    categoryId: 'DIC_kwDOWYIjyc4DOgE5',
     url: 'https://github.com/orgs/open-kitty/discussions/categories/governance',
     note: ({ source }) =>
       [
