@@ -336,3 +336,46 @@ The Lab lander lands each PR on the Operator's direct confirmation. Nobody pushe
 | **D2** | **Site repository.** The three PNG masters live in open-kitty.github.io at full resolution, with their credit: all rights reserved, by K3::Wayfarer. Only optimised derivatives are served. No change to .github assets. |
 | **D3** | **README content.** The two homepage invitations, to explore the ecosystem and to join the discussions, come from open-kitty/.github `README.md` near the top, through a small content PR. The site only lays them out. |
 | **D4** | **Stacked mobile tables are in scope now.** Doc Kitty adds an opt-in, per-table stacked-row presentation for descriptive tables on narrow screens. It keeps native table semantics and header/value labels, and it is tested with assistive technology. Comparison matrices and unmarked tables stay in a labelled, focusable scroll region. |
+
+### 2.10 Phase 3 cross-repository contract (settled before dispatch)
+
+Every performer reads this section. The Doc Kitty performer owns the final shape. Any change to the names below is reported to the coordinating session **before** it is pushed, and the coordinator relays it to the Design and site performers.
+
+**Title backdrop** (doc-kitty#562)
+
+- Frontmatter: `title_backdrop: true | { src: string, alt?: string, position?: string }`. When absent, the title is plain.
+  - `src` is page-relative, resolved like `hero_image` once #561 is fixed.
+  - `position` is a CSS `object-position` value.
+- Site or theme default: `assets.titleBackdrop` (an importable path), merged like the other assets. `true` with no default configured renders plain, with a build warning.
+- Markup on a backdrop page:
+
+  ```html
+  <header class="dk-title dk-title--backdrop" data-dk-title-backdrop="page|default">
+    <div class="dk-title__art"><img class="dk-title__img" alt="" …></div>
+    <div class="dk-title__body">
+      <!-- existing dk:page-hero host, <h1 id="_top">, dk:metadata-band host -->
+    </div>
+  </header>
+  ```
+
+  - On plain pages the current markup does not change. Any whitespace drift there must be justified.
+- Neutral custom properties: `--dk-title-backdrop-scrim`, `--dk-title-backdrop-fg`, `--dk-title-backdrop-min-height`, `--dk-title-backdrop-radius`.
+- The backdrop is excluded from the share-image chain.
+
+**Footer** (doc-kitty#563)
+
+- `<section class="dk-machine-data">` holds the two existing navs.
+- Each nav gets a visible `.dk-machine-data__heading`, referenced by `aria-labelledby`.
+- Options: the existing `footer.machineEntryPoints.label`, plus a new `footer.pageFormats.label`.
+- The pill classes `dk-pill` / `dk-pill--neutral` are unchanged.
+
+**Tables** (doc-kitty#564)
+
+- Every Markdown table sits in `<div class="dk-table-scroll" role="region" tabindex="0" aria-label="…">`.
+- An opted-in descriptive table also gets `class="dk-table--stack"`, with `data-label` on each body cell. The stacked layout applies below a breakpoint token, `--dk-table-stack-below`, which defaults to 40rem.
+- The opt-in syntax is the performer's design, recorded in an ADR.
+
+**Releases.** The Operator cuts every tag and release.
+- Doc Kitty: next minor, 0.11.0.
+- Design: next minor, 0.2.0, declaring Doc Kitty `>=0.11.0 <0.12.0`.
+- The site adopts both in PR B.
