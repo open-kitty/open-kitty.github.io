@@ -90,7 +90,7 @@ jobs:
         run: node scripts/check-reserved-paths.mjs dist --catalogue .github-content/ecosystem.yaml
       - name: Check links in the built site
         run: npm run check:built-links
-      # The chapter-art masters stay in the repository: only Astro's derivatives are published.
+      # The chapter-art masters are all rights reserved: only Astro's derivatives are published.
       - name: Check no chapter-art master is published
         run: |
           for master in art/chapters/*.png; do
