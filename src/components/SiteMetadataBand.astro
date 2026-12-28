@@ -10,7 +10,8 @@
  *
  * "The root" is decided by a generic predicate, the page's path equalling the site
  * base, never by a page name. The `data-ok-root` marker it sets is what scopes the
- * homepage layout in src/styles/site.css.
+ * homepage layout in src/styles/site.css; it is set on the root whether or not the
+ * band itself shows, so the layout never depends on the page's status.
  */
 import type { Props as StarlightRoute } from '@astrojs/starlight/props';
 import { isPublished } from '@open-kitty/doc-toolkit';
@@ -27,23 +28,26 @@ const updatedIso = data.updated ? new Date(data.updated).toISOString().slice(0, 
 ---
 
 {
-  show &&
-    (isRoot ? (
-      <p class="ok-band-quiet" data-ok-root data-doc-status={status}>
-        <span class="ok-band-quiet__status">
-          <span class="sr-only">Document status: </span>
-          {status}
-        </span>
-        {updatedIso && (
-          <>
-            {' · '}
-            <time datetime={updatedIso}>Updated {updatedIso}</time>
-          </>
-        )}
-      </p>
-    ) : (
-      <MetadataBand docStatus={data.doc_status} updated={data.updated} description={data.description} />
-    ))
+  isRoot ? (
+    <p class="ok-band-quiet" data-ok-root data-doc-status={status}>
+      {show && (
+        <>
+          <span class="ok-band-quiet__status">
+            <span class="sr-only">Document status: </span>
+            {status}
+          </span>
+          {updatedIso && (
+            <>
+              {' · '}
+              <time datetime={updatedIso}>Updated {updatedIso}</time>
+            </>
+          )}
+        </>
+      )}
+    </p>
+  ) : (
+    show && <MetadataBand docStatus={data.doc_status} updated={data.updated} description={data.description} />
+  )
 }
 
 <style>

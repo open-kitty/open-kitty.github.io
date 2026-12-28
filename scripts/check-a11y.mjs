@@ -23,9 +23,6 @@ import { chromium } from 'playwright';
 const require = createRequire(import.meta.url);
 const AXE_SOURCE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-// axe's experimental rules are not stable enough to gate a build. They are still run
-// and printed, as notes, so a finding is seen, not hidden.
-const EXPERIMENTAL = require('axe-core').getRules(['experimental']).map((r) => r.ruleId);
 
 /*
  * Findings in chrome this site does not own, each named by rule and node, with the
@@ -37,7 +34,7 @@ const UPSTREAM = [
     rule: 'label-content-name-mismatch',
     target: 'button[data-open-modal=""]',
     reason:
-      "Starlight's search button: its accessible name is \"Search\" (with aria-keyshortcuts), and axe counts the visible Ctrl K hint as label text. Starlight markup, rendered through Doc Kitty's header; reported upstream.",
+      "Starlight's search button: its accessible name is \"Search\" (with aria-keyshortcuts), and axe counts the visible Ctrl K hint as label text. Starlight markup, rendered through Doc Kitty's header: open-kitty/doc-kitty#567.",
   },
 ];
 const THEMES = /** @type {const} */ (['light', 'dark']);
@@ -104,7 +101,13 @@ export async function checkA11y(root) {
       await context.route('**/*', (route) => {
         const url = new URL(route.request().url());
         if (url.origin === origin) return route.continue();
-        if (url.origin === SITE) return route.continue({ url: origin + url.pathname + url.search });
+        if (url.origin === SITE) {
+          // A request can't be redirected across protocols, so answer it from dist/.
+          let file = path.join(root, decodeURIComponent(url.pathname));
+          if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+          if (file.startsWith(root) && fs.existsSync(file)) return route.fulfill({ path: file });
+          return route.fulfill({ status: 404 });
+        }
         failures.push(`${theme}: a request to ${url.origin} before the reader acted (${route.request().frame().url()})`);
         return route.abort();
       });
@@ -126,11 +129,6 @@ export async function checkA11y(root) {
             if (own.length < v.nodes.length) notes.set(note, (notes.get(note) ?? 0) + 1);
             if (own.length === 0) continue;
             v.nodes = own;
-          }
-          if (EXPERIMENTAL.includes(v.id)) {
-            const note = `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`;
-            notes.set(note, (notes.get(note) ?? 0) + 1);
-            continue;
           }
           const nodes = v.nodes.slice(0, 5).map((n) => `      ${n.target.join(' ')}: ${n.failureSummary?.split('\n')[1]?.trim() ?? ''}`);
           failures.push(`${pathname} (${theme}, ${viewport.width}px): ${v.id} [${v.impact}] ${v.help}\n${nodes.join('\n')}`);

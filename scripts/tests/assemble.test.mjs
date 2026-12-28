@@ -72,10 +72,17 @@ test('writes the share image at the card size, the preview whole', async () => {
   const out = path.join(dir, '.build/social-preview.png');
   const { width, height } = await sharp(out).metadata();
   assert.deepEqual({ width, height }, { width: 1200, height: 630 }, 'pre-sized, so the toolkit crop is a no-op');
-  // The fixture preview is 2:1, so it fills the width and is padded top and bottom.
+  // The fixture preview is 128x64 (2:1) with a coloured edge on each side: red top,
+  // blue bottom, green left, yellow right. Fitted whole, it fills the width (scaled
+  // to 1200x600) and is padded 15 rows top and bottom by repeating its edge rows.
   const { data, info } = await sharp(out).raw().toBuffer({ resolveWithObject: true });
   const px = (x, y) => [...data.subarray((y * info.width + x) * info.channels, (y * info.width + x) * info.channels + 3)];
-  assert.deepEqual(px(0, 0), px(0, 20), 'the padding repeats the edge rows');
+  const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 60);
+  assert.ok(near(px(600, 0), [255, 0, 0]) && near(px(600, 14), [255, 0, 0]), 'the top padding repeats the red top edge');
+  assert.ok(near(px(600, 629), [0, 0, 255]) && near(px(600, 615), [0, 0, 255]), 'the bottom padding repeats the blue bottom edge');
+  assert.ok(near(px(0, 315), [0, 255, 0]), 'the left edge is kept: nothing cropped');
+  assert.ok(near(px(1199, 315), [255, 255, 0]), 'the right edge is kept: nothing cropped');
+  assert.ok(near(px(600, 315), [128, 128, 128]), 'the middle is the image');
 });
 
 test('refuses a missing site social preview', async () => {
@@ -99,12 +106,19 @@ test("a source page's own frontmatter description wins over the manifest, and is
   const src = tmp();
   fs.cpSync(FIXTURE, src, { recursive: true });
   const gov = path.join(src, 'foundation/GOVERNANCE.md');
-  fs.writeFileSync(gov, `---\ndescription: How we govern, in brief.\n---\n\n${fs.readFileSync(gov, 'utf8')}`);
+  // The shape open-kitty/.github uses: a block holding only a quoted description, a
+  // blank line, then the page's H1.
+  assert.match(fs.readFileSync(gov, 'utf8'), /^# Gov\n/, 'the fixture page opens with its H1');
+  fs.writeFileSync(gov, `---\ndescription: "How we govern: in brief."\n---\n\n${fs.readFileSync(gov, 'utf8')}`);
   const { dir, opts } = run(() => ({ source: src }));
   await assemble(opts);
   const text = fs.readFileSync(path.join(dir, '.build/docs/governance.md'), 'utf8');
-  assert.match(text, /^description: "How we govern, in brief\."$/m);
+  assert.match(text, /^description: "How we govern: in brief\."$/m);
   assert.equal(text.match(/^---$/gm).length, 2, 'one frontmatter block only');
+  const body = text.split('\n---\n').slice(1).join('\n---\n');
+  assert.doesNotMatch(body, /^# Gov$/m, 'the H1 after the block is still dropped (the frame renders the title)');
+  assert.doesNotMatch(body, /description:/, 'the source block is not published as page text');
+  assert.match(body, /^\s*\[creed\]\(\/values\/\)/, 'the body starts where the page text starts');
   const creed = fs.readFileSync(path.join(dir, '.build/docs/values.md'), 'utf8');
   assert.match(creed, /^description: "The principles we want/m, 'without its own, the manifest description stays');
 });
@@ -116,4 +130,26 @@ test('refuses a source frontmatter key the site does not read', async () => {
   fs.writeFileSync(gov, `---\ntitle: Other\n---\n\n${fs.readFileSync(gov, 'utf8')}`);
   const { opts } = run(() => ({ source: src }));
   await assert.rejects(assemble(opts), /GOVERNANCE\.md: frontmatter key "title" is not one the site reads/);
+});
+
+test('reads source frontmatter after a byte-order mark, an empty block, and one that ends the file', async () => {
+  const { splitSourceFrontmatter } = await import('../rewrite.mjs');
+  assert.deepEqual(splitSourceFrontmatter('\uFEFF---\ndescription: "D"\n---\n\n# T\n', 'x.md'), { data: { description: 'D' }, body: '# T\n' });
+  assert.deepEqual(splitSourceFrontmatter('---\n---\n# T\n', 'x.md'), { data: {}, body: '# T\n' });
+  assert.deepEqual(splitSourceFrontmatter('---\ndescription: "D"\n---', 'x.md'), { data: { description: 'D' }, body: '' });
+  assert.deepEqual(splitSourceFrontmatter('\uFEFF# T\n', 'x.md'), { data: {}, body: '# T\n' });
+  assert.equal(splitSourceFrontmatter('# T\n\n---\n\nnot frontmatter\n', 'x.md').body, '# T\n\n---\n\nnot frontmatter\n', 'a later rule is body text');
+});
+
+test('refuses manifest frontmatter that would replace what the assembly writes', async () => {
+  const { pulledPages } = await import('../pages.manifest.mjs');
+  const home = pulledPages.find((p) => p.target === 'README.md');
+  const saved = home.frontmatter;
+  home.frontmatter = { ...saved, title: 'Other' };
+  try {
+    const { opts } = run(() => ({}));
+    await assert.rejects(assemble(opts), /README\.md: manifest frontmatter may not set title/);
+  } finally {
+    home.frontmatter = saved;
+  }
 });

@@ -31,6 +31,11 @@
   main:has([data-ok-root]) .sl-markdown-content > img:first-child ~ h2 {
     clear: both;
   }
+
+  /* The invitations stay a flex row (also its own formatting context) beside the card. */
+  main:has([data-ok-root]) .sl-markdown-content > img:first-child ~ p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) {
+    display: flex;
+  }
 }
 
 main:has([data-ok-root]) .sl-markdown-content > img:first-child {
@@ -41,21 +46,21 @@ main:has([data-ok-root]) .sl-markdown-content > img:first-child {
 }
 
 /*
- * The invitations: in the lead, a paragraph made only of strong links (the
- * README's "Explore the ecosystem · Join the community discussions") reads as two
- * actions. The separator between them is kept in the text but not shown.
+ * The invitations: in the lead, a paragraph whose elements are all strong links
+ * (the README's "Explore the ecosystem · Join the community discussions") reads as
+ * a row of actions. Its text between the links (the separator) stays visible, so
+ * nothing in the source is hidden from sighted readers.
  */
 main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) {
   display: flex;
   flex-wrap: wrap;
-  /* In rem: the paragraph's font size is 0, which would zero an em-based gap. */
+  align-items: center;
   gap: 0.75rem;
-  font-size: 0;
+  color: var(--dk-color-text-muted);
 }
 
 main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) > strong {
   margin: 0;
-  font-size: var(--sl-text-base, 1rem);
 }
 
 main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) a {
@@ -81,10 +86,13 @@ main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :
 
 /*
  * "Discussing this page" on a page routed to a discussion category: the link to
- * the category, which scripts/discussion-routes.mjs puts right under the heading
- * in a paragraph of class ok-discuss-category, reads as the section's action.
+ * the category, which scripts/discussion-routes.mjs writes as a plain Markdown link
+ * in the paragraph right under the heading (or under the page's warning, an
+ * aside), reads as the section's action. The
+ * source stays flat text (the OKF export and page data carry it as written); the
+ * position, which the generator owns, is the styling hook.
  */
-.sl-markdown-content .ok-discuss-category > a {
+:is(.sl-markdown-content h2#discussing-this-page + p, .sl-markdown-content h2#discussing-this-page + .starlight-aside + p) > a:only-child {
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;
@@ -96,7 +104,7 @@ main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :
   text-decoration: none;
 }
 
-.sl-markdown-content .ok-discuss-category > a:hover {
+:is(.sl-markdown-content h2#discussing-this-page + p, .sl-markdown-content h2#discussing-this-page + .starlight-aside + p) > a:only-child:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
