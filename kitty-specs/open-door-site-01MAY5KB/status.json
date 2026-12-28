@@ -1,18 +1,18 @@
 {
-  "event_count": 17,
-  "last_event_id": "01MAY79ZEY5PNHE8R3EWYY5GN8",
-  "materialized_at": "2026-12-28T11:41:53.502377+00:00",
+  "event_count": 22,
+  "last_event_id": "01MAY83XS7K2Q51YSE4ND1EQB9",
+  "materialized_at": "2026-12-28T11:56:03.751800+00:00",
   "mission_number": "",
   "mission_slug": "open-door-site-01MAY5KB",
   "mission_type": "software-dev",
   "schema_version": 2,
   "summary": {
-    "approved": 0,
+    "approved": 5,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 5,
+    "for_review": 0,
     "in_progress": 0,
     "in_review": 0,
     "planned": 1
@@ -22,13 +22,13 @@
       "actor": "user",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
-      "force_count": 1,
-      "lane": "for_review",
-      "last_event_id": "01MAY6VXWGHZ68Q38ZVXPA3YVF",
-      "last_transition_at": "2026-12-28T11:34:13.136443+00:00",
+      "force_count": 2,
+      "lane": "approved",
+      "last_event_id": "01MAY83XRZGVPBMQHX9QGEHSAK",
+      "last_transition_at": "2026-12-28T11:56:03.743203+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "- 2026-12-28T11:34:09Z – unknown – Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: cd997fb "
+        "- 2026-12-28T11:34:09Z \u2013 unknown \u2013 Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: cd997fb "
       ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
@@ -39,12 +39,12 @@
     },
     "WP02": {
       "actor": "user",
-      "force_count": 1,
-      "lane": "for_review",
-      "last_event_id": "01MAY79JQTJZMBJDX2CFK58N4B",
-      "last_transition_at": "2026-12-28T11:41:40.474351+00:00",
+      "force_count": 2,
+      "lane": "approved",
+      "last_event_id": "01MAY83XS14A327QF9W11HBS8Z",
+      "last_transition_at": "2026-12-28T11:56:03.745341+00:00",
       "notes": [
-        "- 2026-12-28T11:41:37Z – unknown – Implemented before the lifecycle was recorded; commits on issue-21-open-door (8a131ac dbdfdd4 d8fc687 925d37a )"
+        "- 2026-12-28T11:41:37Z \u2013 unknown \u2013 Implemented before the lifecycle was recorded; commits on issue-21-open-door (8a131ac dbdfdd4 d8fc687 925d37a )"
       ],
       "subtasks": {
         "T003": "done",
@@ -57,13 +57,13 @@
       "actor": "user",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
-      "force_count": 1,
-      "lane": "for_review",
-      "last_event_id": "01MAY6W4TV7VC122W5R9HK0041",
-      "last_transition_at": "2026-12-28T11:34:20.251758+00:00",
+      "force_count": 2,
+      "lane": "approved",
+      "last_event_id": "01MAY83XS3HPMT1KQW3TRVH2A8",
+      "last_transition_at": "2026-12-28T11:56:03.747527+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "- 2026-12-28T11:34:16Z – unknown – Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: d8fc687 155a0d7 "
+        "- 2026-12-28T11:34:16Z \u2013 unknown \u2013 Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: d8fc687 155a0d7 "
       ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
@@ -76,13 +76,13 @@
       "actor": "user",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
-      "force_count": 1,
-      "lane": "for_review",
-      "last_event_id": "01MAY6WCFKN36BDVFECJ01R10E",
-      "last_transition_at": "2026-12-28T11:34:28.083381+00:00",
+      "force_count": 2,
+      "lane": "approved",
+      "last_event_id": "01MAY83XS594J5480H5CX2J98K",
+      "last_transition_at": "2026-12-28T11:56:03.749636+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "- 2026-12-28T11:34:24Z – unknown – Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: 21117fe "
+        "- 2026-12-28T11:34:24Z \u2013 unknown \u2013 Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: 21117fe "
       ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
@@ -93,12 +93,12 @@
     },
     "WP05": {
       "actor": "user",
-      "force_count": 1,
-      "lane": "for_review",
-      "last_event_id": "01MAY79ZEY5PNHE8R3EWYY5GN8",
-      "last_transition_at": "2026-12-28T11:41:53.502377+00:00",
+      "force_count": 2,
+      "lane": "approved",
+      "last_event_id": "01MAY83XS7K2Q51YSE4ND1EQB9",
+      "last_transition_at": "2026-12-28T11:56:03.751800+00:00",
       "notes": [
-        "- 2026-12-28T11:41:50Z – unknown – Implemented before the lifecycle was recorded; commits on issue-21-open-door (df91acf d27fbb6 67423d6 )"
+        "- 2026-12-28T11:41:50Z \u2013 unknown \u2013 Implemented before the lifecycle was recorded; commits on issue-21-open-door (df91acf d27fbb6 67423d6 )"
       ],
       "subtasks": {
         "T011": "done",
