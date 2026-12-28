@@ -3,6 +3,16 @@
  * page: a grid of cards, each with an image and two links. Uses --dk-* tokens
  * only, so it follows the theme in light and dark.
  */
+/*
+ * The catalogue keeps Doc Kitty's full 60rem column, so its grid shows as many
+ * cards in a row as fit: Open Kitty Design 0.2.0's 36rem reading column is for
+ * reading pages. This stylesheet is loaded on the ecosystem page only.
+ */
+main:has(.ok-ecosystem) {
+  --dk-width-content: 60rem;
+  --sl-content-width: 60rem;
+}
+
 .ok-ecosystem__list {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 }

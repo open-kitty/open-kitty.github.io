@@ -13,6 +13,7 @@ Open Kitty's public square is [GitHub Discussions for the Open Kitty organisatio
 
 ## What goes where
 
+<!-- dk-table: stack -->
 | Category | Use it for |
 | --- | --- |
 | Announcements | News from the maintainers: releases, decisions, changes to how we work. Only maintainers start these; everyone can reply. |

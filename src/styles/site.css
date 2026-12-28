@@ -8,6 +8,17 @@
  */
 
 /*
+ * The homepage keeps Doc Kitty's full 60rem column. Open Kitty Design 0.2.0 sets
+ * the reading column to 36rem (--dk-width-content), right for reading pages; the
+ * guildhall homepage lays the organisation card beside the lead and needs the
+ * width it was approved at.
+ */
+main:has([data-ok-root]) {
+  --dk-width-content: 60rem;
+  --sl-content-width: 60rem;
+}
+
+/*
  * The lead beside the organisation card. The root page opens with the card image
  * and its lead (everything before the first section heading). On wide screens the
  * card floats at the start, whole and at its natural ratio, and the lead sits

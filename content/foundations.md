@@ -4,6 +4,8 @@ description: The ideas Open Kitty stands on, each with a pointer to where we dev
 doc_status: active
 updated: 2026-12-18T09:30:00Z
 kind: Explanation
+# The site's default chapter art (assets.titleBackdrop in src/theme.mjs).
+title_backdrop: true
 ---
 
 > **Make good things. Enjoy making them. Help others find joy. Inspire them to make it real.**
