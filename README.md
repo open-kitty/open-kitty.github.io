@@ -113,8 +113,8 @@ This site was built as the Spec Kitty mission `org-website-01MA4152`; see [`kitt
 
 ## Chapter art
 
-The chapter-header masters in [`art/chapters/`](art/chapters/) (governance, ways of working and the default) are by Stijn Dejongh, generated with OpenAI image tools, for Operation Open Door. Compressed or cropped derivatives for the site are allowed; do not redraw, regenerate, recolour or stretch them. See [`art/chapters/README.md`](art/chapters/README.md).
+The chapter-header masters in [`art/chapters/`](art/chapters/) (governance, ways of working and the default) are by Stijn Dejongh, generated with OpenAI image tools, for Operation Open Door: © the Open Kitty contributors, all rights reserved, and not covered by this repository's licence. Compressed or cropped derivatives for the site are allowed; do not redraw, regenerate, recolour or stretch them. See [`art/chapters/README.md`](art/chapters/README.md).
 
 ## Banner
 
-The banner at the top of this README (`.github/assets/readme-banner.png`) is by Stijn Dejongh, generated with OpenAI image tools. The shield in it is the Open Kitty shield, by the Open Kitty contributors, CC BY 4.0; the licence covers the artwork, not the Open Kitty name or mark, and does not permit implying affiliation or endorsement (see [the artwork index](https://github.com/open-kitty/.github/blob/main/assets/README.md)). The reference copy is in [open-kitty/.github](https://github.com/open-kitty/.github/tree/main/assets/repositories/open-kitty.github.io).
+The banner at the top of this README (`.github/assets/readme-banner.png`) is by Stijn Dejongh, generated with OpenAI image tools: © the Open Kitty contributors, all rights reserved, and not covered by this repository's licence. The shield in it is the Open Kitty shield, by the Open Kitty contributors, CC BY 4.0; the licence covers the artwork, not the Open Kitty name or mark, and does not permit implying affiliation or endorsement (see [the artwork index](https://github.com/open-kitty/.github/blob/main/assets/README.md)). The reference copy is in [open-kitty/.github](https://github.com/open-kitty/.github/tree/main/assets/repositories/open-kitty.github.io).

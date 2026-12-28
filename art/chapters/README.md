@@ -8,4 +8,4 @@ Original masters of the Operation Open Door chapter headers, kept at full resolu
 | `ways-of-working-header.png` | Ways of working chapter opener: cats at a workbench drafting plans with brass instruments |
 | `default-header.png` | Reusable documentation background: a brass compass rose and astrolabe on deep plum |
 
-Artwork by Stijn Dejongh, generated with OpenAI image tools, for Operation Open Door (28 December 2026). Don't redraw, regenerate, recolour or stretch it. Compressed or cropped derivatives for the site are allowed.
+Artwork by Stijn Dejongh, generated with OpenAI image tools, for Operation Open Door (28 December 2026). © the Open Kitty contributors, all rights reserved; not covered by this repository's MIT licence. Don't redraw, regenerate, recolour or stretch it. Compressed or cropped derivatives for the site are allowed.
