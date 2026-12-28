@@ -1,6 +1,6 @@
 # Mission Specification: Operation Open Door: the site
 
-**Mission Branch**: `issue-21-open-door` (single branch; PR A and, after the releases, PR B)  
+**Mission Branch**: `issue-21-open-door` for PR A (merged as #22), then `issue-21-open-door-b` for PR B (single branch each)  
 **Created**: 2026-12-28  
 **Status**: Draft  
 **Input**: Issue #21; the Op Open Door grounding and approach, with Operator rulings D1–D4 and the cross-repository contract §2.10 (`.open-door/grounding-and-approach.md` on `op/open-door-grounding`); the coordinator's dispatch brief of 28 December 2026.
@@ -124,11 +124,11 @@ Governance and ways of working open with their own chapter art behind the title;
 
 | ID | Requirement | Status |
 | --- | --- | --- |
-| FR-101 | Adopt `@open-kitty/doc-toolkit` 0.11.0 and `@open-kitty/design` 0.2.0. | Blocked on releases |
-| FR-102 | Chapter masters in `art/chapters/` with credit (all rights reserved, K3::Wayfarer); only derivatives served. | Blocked on releases |
-| FR-103 | `title_backdrop` page art on governance and ways of working; `assets.titleBackdrop` default on foundations and, where fitting, values or history; plain elsewhere. Selection in the manifest/frontmatter. | Blocked on releases |
-| FR-104 | The stacked-table opt-in on descriptive tables only (D4). | Blocked on releases |
-| FR-105 | Footer group styling comes from Design; the site adds none. | Blocked on releases |
+| FR-101 | Adopt `@open-kitty/doc-toolkit` 0.11.0 and `@open-kitty/design` 0.2.0. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
+| FR-102 | Chapter masters in `art/chapters/` with credit (all rights reserved, K3::Wayfarer); only derivatives served. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
+| FR-103 | `title_backdrop` page art on governance and ways of working; `assets.titleBackdrop` default on foundations and, where fitting, values or history; plain elsewhere. Selection in the manifest/frontmatter. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
+| FR-104 | The stacked-table opt-in on descriptive tables only (D4). | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
+| FR-105 | Footer group styling comes from Design; the site adds none. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
 
 ### Non-Functional Requirements
 

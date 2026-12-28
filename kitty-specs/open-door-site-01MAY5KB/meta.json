@@ -11,7 +11,7 @@
   "purpose_context": "Issue #21. The site works but its homepage is a document, its catalogue cards are uneven, every page shares a generic Doc Kitty image and the way into governance discussion is buried in prose. This mission lands the site-only part now (PR A) and adopts the Doc Kitty 0.11.0 and Open Kitty Design 0.2.0 capabilities after their release (PR B).",
   "purpose_tldr": "Make the organisation site read as a guildhall, a library and a workshop: an inviting homepage, calmer reading pages, a clearer catalogue and a visible path into governance discussion.",
   "slug": "open-door-site-01MAY5KB",
-  "target_branch": "issue-21-open-door",
+  "target_branch": "issue-21-open-door-b",
   "topology": "single_branch",
   "topology_source": "explicit"
 }
