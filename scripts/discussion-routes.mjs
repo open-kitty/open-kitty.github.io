@@ -60,7 +60,7 @@ export const pageRoutes = {
   'code-of-conduct.md': {
     category: 'governance',
     extra:
-      'Do not report an incident in a discussion: discussions are public. Report it privately, as [how to report](/code-of-conduct/#how-to-report) describes.',
+      "Do not raise an incident in a discussion thread: discussions are public. Report it privately or with GitHub's Report content, as [how to report](/code-of-conduct/#how-to-report) describes.",
   },
   'foundations.md': { category: 'governance' },
   'ways-of-working.md': { category: 'governance' },
