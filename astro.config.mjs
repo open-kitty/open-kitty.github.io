@@ -29,6 +29,11 @@ export default defineConfig({
     // The Open Kitty look (@open-kitty/design: the shield as logo and favicon, and its
     // typefaces), layered with this site's share image, stylesheet and band (src/theme.mjs).
     theme: siteTheme,
+    // The footer's two groups of machine-readable links (Doc Kitty 0.11.0 headings).
+    footer: {
+      machineEntryPoints: { label: 'Site resources' },
+      pageFormats: { label: 'This page as data' },
+    },
     markua: true,
     print: true,
     githubAlerts: true,
