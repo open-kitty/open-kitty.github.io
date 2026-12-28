@@ -6,10 +6,27 @@
  * frontmatter, drops the leading H1 (the frame renders the title) and rewrites
  * links. To pull in another file, add one entry here.
  *
+ * `description` is the fallback for the band under the title and the page's
+ * metadata. A page in .github may set its own in a leading frontmatter block
+ * (`description: ...`), which then wins, so a page's summary changes with the page,
+ * through .github.
+ *
  * `target` is the path under the docs tree; `README.md` is the site root.
  */
 
-/** @typedef {{ source: string, target: string, title: string, description: string, kind: string }} PulledPage */
+/**
+ * `frontmatter` holds any further page-level frontmatter the site selects for a
+ * pulled page (for example Starlight's `tableOfContents`).
+ *
+ * @typedef {{
+ *   source: string,
+ *   target: string,
+ *   title: string,
+ *   description: string,
+ *   kind: string,
+ *   frontmatter?: Record<string, string | boolean>,
+ * }} PulledPage
+ */
 
 /** @type {PulledPage[]} */
 export const pulledPages = [
@@ -20,6 +37,8 @@ export const pulledPages = [
     description:
       'Open Kitty is an independent open-source initiative, organised around a non-profit purpose: make working life better.',
     kind: 'Hub',
+    // The homepage's lead and invitations are its own navigation: no "On this page".
+    frontmatter: { tableOfContents: false },
   },
   {
     source: 'foundation/CREED.md',

@@ -1,0 +1,102 @@
+/*
+ * The site's own stylesheet, layered after the Open Kitty theme (src/theme.mjs).
+ * Uses --dk-* / --sl-* tokens only, so it follows the theme in light and dark.
+ *
+ * The homepage: everything here is scoped to the site root, which the band slot
+ * (src/components/SiteMetadataBand.astro) marks with `data-ok-root` from a generic
+ * root-page predicate. No page is named.
+ */
+
+/*
+ * The lead beside the organisation card. The root page opens with the card image
+ * and its lead (everything before the first section heading). On wide screens the
+ * card floats at the start, whole and at its natural ratio, and the lead sits
+ * beside it; the first section heading clears it. Each lead block is its own
+ * formatting context, so a blockquote's rule never runs under the card. On narrow
+ * screens the normal flow stays: the card first, at full width, then the lead.
+ */
+@media (min-width: 64rem) {
+  main:has([data-ok-root]) .sl-markdown-content > img:first-child {
+    float: inline-start;
+    inline-size: min(48%, 34rem);
+    block-size: auto;
+    margin: 0 var(--dk-space-lg, 2rem) var(--dk-space-md, 1.5rem) 0;
+    border-radius: var(--dk-radius-md, 0.5rem);
+  }
+
+  main:has([data-ok-root]) .sl-markdown-content > img:first-child ~ :not(h2, h2 ~ *) {
+    display: flow-root;
+  }
+
+  main:has([data-ok-root]) .sl-markdown-content > img:first-child ~ h2 {
+    clear: both;
+  }
+}
+
+main:has([data-ok-root]) .sl-markdown-content > img:first-child {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--dk-radius-md, 0.5rem);
+}
+
+/*
+ * The invitations: in the lead, a paragraph made only of strong links (the
+ * README's "Explore the ecosystem · Join the community discussions") reads as two
+ * actions. The separator between them is kept in the text but not shown.
+ */
+main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) {
+  display: flex;
+  flex-wrap: wrap;
+  /* In rem: the paragraph's font size is 0, which would zero an em-based gap. */
+  gap: 0.75rem;
+  font-size: 0;
+}
+
+main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) > strong {
+  margin: 0;
+  font-size: var(--sl-text-base, 1rem);
+}
+
+main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0 var(--dk-space-md, 1.25rem);
+  border: 2px solid var(--sl-color-text-accent);
+  border-radius: var(--dk-radius-md, 0.5rem);
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) > strong:first-child a {
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-black);
+}
+
+main:has([data-ok-root]) .sl-markdown-content > p:has(> strong > a):not(:has(> :not(strong))):not(h2 ~ *) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/*
+ * "Discussing this page" on a page routed to a discussion category: the link to
+ * the category, which scripts/discussion-routes.mjs puts right under the heading
+ * in a paragraph of class ok-discuss-category, reads as the section's action.
+ */
+.sl-markdown-content .ok-discuss-category > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0 var(--dk-space-md, 1.25rem);
+  border: 2px solid var(--sl-color-text-accent);
+  border-radius: var(--dk-radius-md, 0.5rem);
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.sl-markdown-content .ok-discuss-category > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
