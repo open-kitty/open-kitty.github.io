@@ -90,6 +90,11 @@ jobs:
         run: node scripts/check-reserved-paths.mjs dist --catalogue .github-content/ecosystem.yaml
       - name: Check links in the built site
         run: npm run check:built-links
+      # Site #2: axe on every published page, light and dark, wide and narrow.
+      - name: Install Chromium for the accessibility check
+        run: npx playwright install --with-deps chromium
+      - name: Check accessibility in the built site
+        run: npm run check:a11y
       - name: Upload the Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1

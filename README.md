@@ -14,7 +14,7 @@ The site is built with [Doc Kitty](https://github.com/open-kitty/doc-kitty) (`@o
 | Ecosystem catalogue (`ecosystem.yaml`) and repository images (`assets/repositories/`) | [open-kitty/.github](https://github.com/open-kitty/.github) | `/ecosystem/` |
 | Ways of working, foundations, acknowledgements | [`content/`](content/) in this repository | `/ways-of-working/`, `/foundations/`, `/acknowledgements/` |
 
-To change the foundational pages or the list of repositories, edit open-kitty/.github. The site picks the change up on its next build: daily, on every push to `main`, or through **Actions → Site → Run workflow**.
+To change the foundational pages or the list of repositories, edit open-kitty/.github. A pulled page's summary (the line under its title, and its metadata) is the `description` in a frontmatter block at the top of the page in .github, when it has one; otherwise the site's fallback in [`scripts/pages.manifest.mjs`](scripts/pages.manifest.mjs) is used. The site's share image is the approved social preview in .github (`assets/repositories/open-kitty.github.io/`), which the assembly sizes for the share card. The site picks the change up on its next build: daily, on every push to `main`, or through **Actions → Site → Run workflow**.
 
 Pages marked `doc_status: draft` are not published: the workflow sets `DK_PUBLISH_DRAFTS: 'off'`. A page goes live when its wording is approved and it is marked `doc_status: active`. If the hand-written sidebar (`src/navigation.mjs`) links a draft page, the build fails; add the sidebar entry when the page is approved. For a local preview that includes drafts, run the build with `DK_PUBLISH_DRAFTS=on`.
 
@@ -67,7 +67,14 @@ npm run assemble        # reads .github-content/ (content and ecosystem.yaml)
 npm run validate        # frontmatter and links in the assembled tree
 npm run dev             # or: npm run build && npm run preview
 npm test                # unit tests for the assembly and the catalogue
+npm run check:a11y      # axe on the built site, light and dark (needs a Playwright Chromium)
 ```
+
+`npm run check:a11y` uses Playwright's Chromium (`npx playwright install chromium`); set `CHROMIUM_PATH` to use another Chromium.
+
+## Look and layout
+
+The site's theme (`src/theme.mjs`) layers on the Open Kitty theme from `@open-kitty/design`: it adds the share image, the site stylesheet (`src/styles/site.css`) and the band under the page title (`src/components/SiteMetadataBand.astro`). The homepage layout (the organisation card beside the lead, the invitations as actions, a quieter band) applies to the site root, found from the page's path, never from a page name.
 
 ## Deployment
 
