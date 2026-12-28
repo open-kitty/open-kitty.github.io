@@ -44,7 +44,7 @@ The build validates every entry. A missing field, a malformed URL or a missing i
 
 Published pages end with a comments block (Doc Kitty page comments, ADR-0094): a giscus thread in this repository's Discussions, the org hub. The site default, in `astro.config.mjs` under `feedback.comments`, sends a page's comments to **Page comments**, under the term `open-kitty.github.io:<slug>`.
 
-Pages about how we govern ourselves and what we stand for send theirs to **Governance** instead. That routing is configured in one place, [`scripts/discussion-routes.mjs`](scripts/discussion-routes.mjs): the assembly writes it into the page's frontmatter as Doc Kitty's per-page override, for pages pulled from open-kitty/.github and for pages in `content/` alike, and adds a note at the end of each routed page that a discussion does not change the page or its commitments. A page in `content/` does not set `feedback` itself; the build refuses one that does.
+Pages about how we govern ourselves and what we stand for send theirs to **Governance** instead. That routing is configured in one place, [`scripts/discussion-routes.mjs`](scripts/discussion-routes.mjs): the assembly writes it into the page's frontmatter as Doc Kitty's per-page override, for pages pulled from open-kitty/.github and for pages in `content/` alike, and adds a **Discussing this page** section at the end of each routed page: a link to the category (its name and address come only from that file), then a note that the comments are public and that a discussion does not change the page or its commitments. On the code of conduct, the warning not to raise an incident in a discussion comes first. A page in `content/` does not set `feedback` itself; the build refuses one that does.
 
 - **Route another page:** add its target path to `pageRoutes`.
 - **Add a category:** add it to `categories`, with its node id from [giscus.app](https://giscus.app) (enter the repository and the category; copy `data-category-id`).
@@ -76,6 +76,31 @@ npm run check:a11y      # axe on the built site, light and dark (needs a Playwri
 
 The site's theme (`src/theme.mjs`) layers on the Open Kitty theme from `@open-kitty/design`: it adds the share image, the site stylesheet (`src/styles/site.css`) and the band under the page title (`src/components/SiteMetadataBand.astro`). The homepage layout (the organisation card beside the lead, the invitations as actions, a quieter band) applies to the site root, found from the page's path, never from a page name.
 
+Reading pages use Open Kitty Design's reading column (36rem). The homepage and the ecosystem catalogue keep Doc Kitty's full 60rem column, so the organisation card sits beside the lead and the catalogue shows several cards in a row (`src/styles/site.css`, `src/styles/ecosystem.css`).
+
+### Chapter art behind a page title
+
+A page can open with chapter art behind its title (Doc Kitty's `title_backdrop`, ADR-0097). It is opt-in, page by page, and the choice lives in this site:
+
+- **The site default:** `title_backdrop: true` shows `art/chapters/default-header.png`, set as `assets.titleBackdrop` in `src/theme.mjs`.
+- **A page's own art:** `title_backdrop: { src: ./chapter-art/<file>.png, position: right center }`. The assembly copies the images in `art/chapters/` to `chapter-art/` in the docs tree, so `src` is relative to the page there. `position` is a CSS `object-position`, used when the art is cropped.
+- **Where to set it:** in the frontmatter of a page in `content/`; for a page pulled from open-kitty/.github, in its `frontmatter` entry in `scripts/pages.manifest.mjs`, never in .github.
+- **Today:** page art on governance and ways of working; the default on foundations and the creed (the compass rose, what we orient by); every other page is plain. A page sets `hero_image` or `title_backdrop`, not both.
+
+The art is decorative (`alt=""`), never the share image, and hidden in print. Only Astro's optimised WebP derivatives are served; the masters in `art/chapters/` are not published. A missing image only warns at build time, so the unit tests check that every selected file exists.
+
+### Stacked tables on narrow screens
+
+A descriptive table (one row per item: a label, then what it means) can stack its rows into labelled blocks on a narrow screen. Put this comment on the line before the table (ADR-0098):
+
+```md
+<!-- dk-table: stack -->
+| Category | Use it for |
+| --- | --- |
+```
+
+Leave comparison tables unmarked: they stay in a scrollable region. Today the tables on ways of working and community are marked. Tables in the pages pulled from open-kitty/.github are not, because the marker would have to go in the .github source.
+
 ## Deployment
 
 `.github/workflows/site.yml` builds every pull request and deploys `main` to GitHub Pages. An organisation owner sets **Settings → Pages → Source** to **GitHub Actions** once.
@@ -85,6 +110,10 @@ The project sites under `https://open-kitty.github.io/<repository>/` are deploye
 ## Planning
 
 This site was built as the Spec Kitty mission `org-website-01MA4152`; see [`kitty-specs/`](kitty-specs/).
+
+## Chapter art
+
+The chapter-header masters in [`art/chapters/`](art/chapters/) (governance, ways of working and the default) are Open Kitty artwork by K3::Wayfarer, approved for Operation Open Door, © the Open Kitty contributors, all rights reserved, like the other Purple Paws artwork; they are not covered by this repository's licence. Compressed or cropped derivatives for the site are allowed; do not redraw, regenerate, recolour or stretch them. See [`art/chapters/README.md`](art/chapters/README.md).
 
 ## Banner
 

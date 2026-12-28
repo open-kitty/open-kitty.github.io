@@ -163,3 +163,52 @@ test('refuses manifest frontmatter that would replace what the assembly writes',
     home.frontmatter = saved;
   }
 });
+
+test('copies the chapter-art images below the docs tree, and not their README', async () => {
+  const art = tmp();
+  fs.writeFileSync(path.join(art, 'governance-header.png'), 'png');
+  fs.writeFileSync(path.join(art, 'README.md'), '# Credit\n');
+  const { dir, opts } = run(() => ({ art }));
+  await assemble(opts);
+  const out = path.join(dir, '.build/docs/chapter-art');
+  assert.deepEqual(fs.readdirSync(out), ['governance-header.png'], 'the credit README would become a page');
+});
+
+test("writes a pulled page's title_backdrop from the manifest: an object for page art, true for the default, none on a plain page", async () => {
+  const { pulledPages } = await import('../pages.manifest.mjs');
+  const { dir, opts } = run(() => ({}));
+  await assemble(opts);
+  const gov = fs.readFileSync(path.join(dir, '.build/docs/governance.md'), 'utf8');
+  const line = gov.split('\n').find((l) => l.startsWith('title_backdrop:'));
+  const { parse } = await import('yaml');
+  assert.deepEqual(parse(line).title_backdrop, pulledPages.find((p) => p.target === 'governance.md').frontmatter.title_backdrop);
+  const creed = fs.readFileSync(path.join(dir, '.build/docs/values.md'), 'utf8');
+  assert.match(creed, /^title_backdrop: true$/m, 'the default art is written as a boolean');
+  const history = fs.readFileSync(path.join(dir, '.build/docs/history.md'), 'utf8');
+  assert.doesNotMatch(history, /title_backdrop/, 'a plain page carries no title_backdrop');
+});
+
+test("every chapter art a page selects is a master in art/chapters (a missing one only warns at build), and no page also sets hero_image", async () => {
+  const { parse } = await import('yaml');
+  const { CHAPTER_ART, pulledPages } = await import('../pages.manifest.mjs');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+  for (const p of pulledPages) {
+    assert.ok(!(p.frontmatter?.title_backdrop && p.frontmatter?.hero_image), `${p.target}: hero_image and title_backdrop together`);
+  }
+  const selections = pulledPages.map((p) => [p.target, p.frontmatter?.title_backdrop]);
+  for (const file of fs.readdirSync(path.join(root, 'content')).filter((f) => f.endsWith('.md'))) {
+    const fm = /^---\n([\s\S]*?)\n---/.exec(fs.readFileSync(path.join(root, 'content', file), 'utf8'));
+    const data = fm ? parse(fm[1]) : {};
+    assert.ok(!(data.title_backdrop && data.hero_image), `content/${file}: hero_image and title_backdrop together`);
+    selections.push([file, data.title_backdrop]);
+  }
+  let pageArt = 0;
+  for (const [page, backdrop] of selections) {
+    if (backdrop === undefined || backdrop === true) continue;
+    const prefix = `./${CHAPTER_ART}/`;
+    assert.ok(backdrop.src.startsWith(prefix), `${page}: title_backdrop.src should start with ${prefix}`);
+    assert.ok(fs.existsSync(path.join(root, 'art/chapters', backdrop.src.slice(prefix.length))), `${page}: ${backdrop.src} is not in art/chapters`);
+    pageArt += 1;
+  }
+  assert.ok(pageArt >= 2, 'governance and ways of working carry their own art');
+});

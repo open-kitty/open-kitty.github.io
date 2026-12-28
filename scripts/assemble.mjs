@@ -8,6 +8,7 @@
  * Inputs:
  *   --source     a read-only checkout of open-kitty/.github (default: .github-content)
  *   content/     the pages authored in this repository
+ *   art/chapters/ the chapter-art masters (copied to .build/docs/chapter-art/)
  *   --catalogue  the ecosystem catalogue (default: <source>/ecosystem.yaml)
  *
  * Outputs (all generated, all gitignored):
@@ -23,7 +24,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { feedbackFor, noteFor } from './discussion-routes.mjs';
-import { pulledPages, SOURCE_REPO_BLOB } from './pages.manifest.mjs';
+import { CHAPTER_ART, pulledPages, SOURCE_REPO_BLOB } from './pages.manifest.mjs';
 import { writeShareImage } from './share-image.mjs';
 import { dropFirstH1, frontmatter, rewriteBody, routeOf, splitSourceFrontmatter } from './rewrite.mjs';
 
@@ -42,11 +43,11 @@ function lastCommitDate(repo, file) {
   }
 }
 
-function copyTree(from, to) {
+function copyTree(from, to, only = () => true) {
   if (!fs.existsSync(from)) return [];
   const written = [];
   for (const entry of fs.readdirSync(from, { withFileTypes: true, recursive: true })) {
-    if (!entry.isFile()) continue;
+    if (!entry.isFile() || !only(entry.name)) continue;
     const abs = path.join(entry.parentPath, entry.name);
     const rel = path.relative(from, abs);
     fs.mkdirSync(path.dirname(path.join(to, rel)), { recursive: true });
@@ -79,15 +80,18 @@ function routeAuthored(file, target) {
 }
 
 /**
- * @param {{ source: string, content: string, out: string, publicDir: string, catalogue?: string, now?: Date }} opts
+ * @param {{ source: string, content: string, out: string, publicDir: string, catalogue?: string, art?: string, now?: Date }} opts
  */
-export async function assemble({ source, content, out, publicDir, catalogue, now = new Date() }) {
+export async function assemble({ source, content, out, publicDir, catalogue, art = path.join(ROOT, 'art', 'chapters'), now = new Date() }) {
   if (!fs.existsSync(source)) throw new Error(`[assemble] source checkout not found: ${source}`);
   const docs = path.join(out, 'docs');
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(docs, { recursive: true });
 
   const authored = new Set(copyTree(content, docs));
+  // The chapter-art masters (images only: their README is not a page), below the
+  // docs tree, for pages' `title_backdrop.src`.
+  copyTree(art, path.join(docs, CHAPTER_ART), (name) => /\.(png|jpe?g|webp|avif)$/i.test(name));
   const routes = new Map(pulledPages.map((p) => [p.source, routeOf(p.target)]));
   const assetsOut = path.join(publicDir, 'foundation-assets');
   fs.rmSync(assetsOut, { recursive: true, force: true });

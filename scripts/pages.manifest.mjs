@@ -16,7 +16,11 @@
 
 /**
  * `frontmatter` holds any further page-level frontmatter the site selects for a
- * pulled page (for example Starlight's `tableOfContents`).
+ * pulled page: Starlight's `tableOfContents`, or Doc Kitty's `title_backdrop`
+ * (chapter art behind the title, ADR-0097): `true` for the site default
+ * (`assets.titleBackdrop` in src/theme.mjs), or `{ src }` for a page's own art,
+ * which scripts/assemble.mjs copies from art/chapters/ to CHAPTER_ART below the
+ * docs tree. A page sets one of `hero_image` and `title_backdrop`, never both.
  *
  * @typedef {{
  *   source: string,
@@ -24,7 +28,7 @@
  *   title: string,
  *   description: string,
  *   kind: string,
- *   frontmatter?: Record<string, string | boolean>,
+ *   frontmatter?: Record<string, string | boolean | Record<string, string>>,
  * }} PulledPage
  */
 
@@ -46,6 +50,8 @@ export const pulledPages = [
     title: 'Our creed',
     description: 'The principles we want to bring to our work and our community: commitments to reason with, not a checklist.',
     kind: 'Explanation',
+    // The default chapter art, a compass rose: the creed is what we orient by.
+    frontmatter: { title_backdrop: true },
   },
   {
     source: 'foundation/GOVERNANCE.md',
@@ -53,6 +59,8 @@ export const pulledPages = [
     title: 'How we govern ourselves',
     description: 'Open Kitty commits to practising Sociocracy 3.0 as the foundation for how we govern and organise our community.',
     kind: 'Explanation',
+    // Its own chapter art: cats in council around a table of open books.
+    frontmatter: { title_backdrop: { src: './chapter-art/governance-header.png', position: 'right center' } },
   },
   {
     source: 'foundation/HISTORY.md',
@@ -98,6 +106,14 @@ export const pulledPages = [
     kind: 'Reference',
   },
 ];
+
+/**
+ * Where the assembly puts the chapter-art masters (art/chapters/) below the docs
+ * tree, so that a page's `title_backdrop.src` resolves relative to the page. The
+ * masters are never served as they are: Doc Kitty sends them through Astro's image
+ * pipeline, which writes the optimised derivatives.
+ */
+export const CHAPTER_ART = 'chapter-art';
 
 /** The repository the pulled pages come from, for links to files that are not pulled in. */
 export const SOURCE_REPO_BLOB = 'https://github.com/open-kitty/.github/blob/main/';

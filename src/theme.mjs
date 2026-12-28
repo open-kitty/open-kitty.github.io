@@ -7,7 +7,8 @@
  *     sized for the card by scripts/assemble.mjs (scripts/share-image.mjs);
  *   - the site stylesheet: the homepage layout (src/styles/site.css);
  *   - the metadata band: Doc Kitty's own band, quieter on the site root
- *     (src/components/SiteMetadataBand.astro).
+ *     (src/components/SiteMetadataBand.astro);
+ *   - the default chapter art behind a page title (`title_backdrop: true`).
  *
  * Paths are absolute, so they resolve wherever the build is started from.
  */
@@ -24,6 +25,9 @@ export const siteTheme = {
   assets: {
     // Written by scripts/assemble.mjs; run `npm run assemble` before a build.
     socialImage: here('../.build/social-preview.png'),
+    // The default chapter art, for a page that sets `title_backdrop: true`
+    // (ADR-0097): the master in art/chapters/; only Astro's derivatives are served.
+    titleBackdrop: here('../art/chapters/default-header.png'),
   },
   slots: {
     'dk:metadata-band': here('./components/SiteMetadataBand.astro'),

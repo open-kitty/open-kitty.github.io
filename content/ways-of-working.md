@@ -4,6 +4,12 @@ description: How Open Kitty works, in brief, with pointers to where each practic
 doc_status: active
 updated: 2026-12-27T12:00:00Z
 kind: Explanation
+# Its own chapter art (ADR-0097): cats at a workbench drafting plans. The path is
+# relative to the page in the assembled docs tree (scripts/assemble.mjs copies
+# art/chapters/ to chapter-art/).
+title_backdrop:
+  src: ./chapter-art/ways-of-working-header.png
+  position: right center
 ---
 
 We do not prescribe a universal workflow. These are the commitments we work by, and where each one is developed in full. Follow the links for the authoritative text; this page only introduces it.
@@ -21,6 +27,7 @@ The [front page](/#how-we-want-to-work) lists six commitments. Each one, and whe
 
 ## Where each practice lives
 
+<!-- dk-table: stack -->
 | Practice | What it gives you | Authoritative source |
 | --- | --- | --- |
 | Objective & Collaboration-Driven Development (OCDD) | Wayfinder's principal methodology: shared objectives, explicit expectations, discretion over execution. | [Wayfinder: methodology](https://github.com/open-kitty/wayfinder/blob/main/docs/context/methodology.md) |
