@@ -399,3 +399,10 @@ Every performer reads this section. The Doc Kitty performer owns the final shape
 
 - #565 (the root page's OKF link) is decided in ADR-0099: keep the section index, with a pin test. The performer is confirming with the Operator directly whether his "add 565" asked for a code change.
 - #566 (socialImage alt) is deferred. It changes the public theme contract and needs an ADR.
+
+### 2.12 Operator rulings, 28 December 2026 (via the coordinator)
+
+| | Ruling |
+| --- | --- |
+| **#565** | **Point at the body.** On an index page that has a README body, "This page as data", OKF, links the body page (`<id>.md`). A hub with no body keeps the listing. ADR-0099 records this. |
+| **DCO** | **The Lab lander adds the Operator's `Signed-off-by` when it lands Doc Kitty's commits.** The performers do not certify on his behalf. |
