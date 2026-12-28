@@ -2,7 +2,7 @@
 title: Community discussions
 description: Where Open Kitty talks in public. Ask questions, propose ideas, take part in governance, and see how discussions, issues and pull requests fit together.
 doc_status: active
-updated: 2026-12-27T14:00:00Z
+updated: 2026-12-28T09:00:00Z
 kind: Explanation
 ---
 
@@ -21,6 +21,18 @@ Open Kitty's public square is [GitHub Discussions for the Open Kitty organisatio
 | Governance | Proposals and objections about how we organise and decide, under [how we govern ourselves](/governance/). |
 | Show and tell | What you built, measured or learnt with Open Kitty. Research notes are welcome. |
 | General | Anything else that belongs to the community. |
+| System Design | Candidate designs from [Wayfinder](https://open-kitty.github.io/wayfinder/design/)'s design studio: one discussion per design article, opened by the maintainers. A design discussed here is a candidate, not a decision. |
+| Page comments | Comments on documentation pages, made from the comments block at the foot of a page. Each page has its own thread; reply here or on the page. |
+
+## Comments on these pages
+
+Most pages on this site and on the project sites end with a **Comments** block. It loads the page's discussion only when you ask for it, and it says beforehand what that sends to giscus.app and GitHub. The threads are discussions in this forum:
+
+- comments on an ordinary page go to **Page comments**;
+- comments on the pages about how we govern and what we stand for ([how we govern ourselves](/governance/), [our creed](/values/), [philosophical foundations](/foundations/), [ways of working](/ways-of-working/) and the [Code of Conduct](/code-of-conduct/)) go to **Governance**, so that they reach the people who take part in governance;
+- a Wayfinder design article links its own **System Design** discussion.
+
+A discussion about one of those pages does not change the page or the commitments it records. Each says so at its end, and says where an adopted change is made.
 
 Discussions are for deliberation. When a discussion arrives at something to do, it moves on:
 

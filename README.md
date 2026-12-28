@@ -40,6 +40,18 @@ Leave `status` out for the principal repositories: they form the page's main gri
 
 The build validates every entry. A missing field, a malformed URL or a missing image fails it with a message naming the entry. The image is resized to a WebP of at most 100 KB.
 
+## Where page comments go
+
+Published pages end with a comments block (Doc Kitty page comments, ADR-0094): a giscus thread in this repository's Discussions, the org hub. The site default, in `astro.config.mjs` under `feedback.comments`, sends a page's comments to **Page comments**, under the term `open-kitty.github.io:<slug>`.
+
+Pages about how we govern ourselves and what we stand for send theirs to **Governance** instead. That routing is configured in one place, [`scripts/discussion-routes.mjs`](scripts/discussion-routes.mjs): the assembly writes it into the page's frontmatter as Doc Kitty's per-page override, for pages pulled from open-kitty/.github and for pages in `content/` alike, and adds a note at the end of each routed page that a discussion does not change the page or its commitments. A page in `content/` does not set `feedback` itself; the build refuses one that does.
+
+- **Route another page:** add its target path to `pageRoutes`.
+- **Add a category:** add it to `categories`, with its node id from [giscus.app](https://giscus.app) (enter the repository and the category; copy `data-category-id`).
+- **Keep a thread when a page moves or changes category:** the term is the page's slug, so a moved or re-routed page would get a new thread. Pin the old one by number: `number` in its `pageRoutes` entry for a routed page, or `feedback: { comments: { number: N } }` in the frontmatter of a page in `content/` that is not routed. The number is the last part of the discussion's address.
+
+The community page's own thread, [discussion #18](https://github.com/orgs/open-kitty/discussions/18), stays in Page comments.
+
 ## Build locally
 
 The toolkit is published on GitHub Packages, which needs a token with `read:packages` even for public packages. Put the token in your user-level `~/.npmrc`, not in the project's `.npmrc`:
