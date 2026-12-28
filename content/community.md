@@ -2,7 +2,7 @@
 title: Community discussions
 description: Where Open Kitty talks in public. Ask questions, propose ideas, take part in governance, and see how discussions, issues and pull requests fit together.
 doc_status: active
-updated: 2026-12-28T09:00:00Z
+updated: 2026-12-28T18:00:00Z
 kind: Explanation
 ---
 
@@ -52,6 +52,14 @@ We decide by discussion and proportionate assumed consent, following [our govern
 People stay accountable for governance decisions. Artificial contributors may help with research, proposals and review, as [our governance](/governance/) describes.
 
 ## Taking part
+
+To contribute an issue, a fix, documentation, a design or research, see [contributing](/contributing/): it says where each kind of contribution belongs and what we ask of it, including signing off under the Developer Certificate of Origin. [Getting help](/support/) lists where to ask.
+
+Some things never belong in a public discussion:
+
+- a security vulnerability: report it privately, as the [security policy](/security/) describes;
+- harassment or another conduct concern: report it privately, as the Code of Conduct's [how to report](/code-of-conduct/#how-to-report) describes;
+- an accessibility barrier you'd rather not describe in public: the [accessibility statement](/accessibility/) gives a private route.
 
 Our [Code of Conduct](/code-of-conduct/) applies here, as in every Open Kitty space; it also says how to report a problem. Maintainers may hide, lock or move posts to keep the space useful and safe.
 
