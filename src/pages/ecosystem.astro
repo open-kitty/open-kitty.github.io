@@ -5,9 +5,11 @@
  * catalogue itself lives in open-kitty/.github, ecosystem.yaml).
  *
  * Framed like the toolkit's own paged-hub route (StarlightPage). The principal
- * repositories (no status) form the main grid; incubating and preserved-research
- * repositories are shown in their own sections, under the text that says where
- * they stand, so they never read as maintained capabilities.
+ * repositories (no status) form the main grid, under "Capabilities": the README's
+ * ecosystem table lists exactly these, in its "Capability" column. Incubating and
+ * preserved-research repositories are shown in their own sections, under the text
+ * that says where they stand, so they never read as maintained capabilities. A
+ * jump list at the top names the sections the page has.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import '@open-kitty/doc-toolkit/styles/hub.css';
@@ -19,6 +21,14 @@ const repositories = catalogue.repositories as Repository[];
 const principal = repositories.filter((repo) => !repo.status);
 const incubating = repositories.filter((repo) => repo.status === 'incubating');
 const preserved = repositories.filter((repo) => repo.status === 'preserved-research');
+// The sections this page has, in order, for the jump list. A status section is
+// listed only when the catalogue has repositories with that status.
+const sections = [
+  { id: 'capabilities', label: 'Capabilities', show: principal.length > 0 },
+  { id: 'incubating', label: 'Incubating', show: incubating.length > 0 },
+  { id: 'no-longer-maintained', label: 'No longer maintained', show: true },
+  { id: 'preserved-research', label: 'Preserved research', show: preserved.length > 0 },
+].filter((section) => section.show);
 const description =
   'The repositories of the Open Kitty ecosystem: what each one is for, where its code lives and where to read its documentation.';
 ---
@@ -41,7 +51,26 @@ const description =
     The cards describe each repository's intended responsibility, not a claim that it is complete or stable: the
     repositories are at different stages of development, and each one's documentation says where it stands.
   </p>
-  <RepositoryCards repositories={principal} label="Ecosystem repositories" />
+  <nav class="ok-jump" aria-labelledby="ok-jump-heading">
+    <p class="ok-jump__heading" id="ok-jump-heading">On this page</p>
+    <ul class="ok-jump__list" role="list">
+      {
+        sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  {
+    principal.length > 0 && (
+      <>
+        <h2 id="capabilities">Capabilities</h2>
+        <RepositoryCards repositories={principal} label="Capabilities" level={3} />
+      </>
+    )
+  }
   {/* Keeps links to the former combined section working. */}
   <span id="incubating-and-unmaintained"></span>
   {/* Each status section appears only when the catalogue has repositories with that status. */}
