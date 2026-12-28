@@ -56,6 +56,14 @@ const isExternal = (href) => /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href);
  * @param {boolean} isImage
  */
 export function rewriteHref(href, source, routes, blobBase, onAsset, isImage = false) {
+  // A source file may link a pulled page absolutely, as the organisation's community-health files do so that the
+  // link also works where GitHub shows them in another repository. On the site, that link goes to the page's route.
+  if (!isImage && blobBase && href.startsWith(blobBase)) {
+    const [pathPart, ...hashParts] = href.slice(blobBase.length).split('#');
+    const route = routes.get(path.posix.normalize(pathPart));
+    if (route) return route + (hashParts.length ? `#${hashParts.join('#')}` : '');
+    return href;
+  }
   if (isExternal(href)) return href;
   const [pathPart, ...hashParts] = href.split('#');
   const hash = hashParts.length ? `#${hashParts.join('#')}` : '';

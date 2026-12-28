@@ -35,6 +35,16 @@ test('rewriteBody leaves fenced code alone', () => {
   assert.match(out, /\[y\]\(\/a\/\)/);
 });
 
+test('rewriteBody sends an absolute link to a pulled page to its route, and keeps other absolute links', () => {
+  const blob = 'https://github.com/open-kitty/.github/blob/main/';
+  const routes = new Map([['CODE_OF_CONDUCT.md', '/code-of-conduct/']]);
+  const body = `[a](${blob}CODE_OF_CONDUCT.md#how-to-report) [b](${blob}DCO) [c](https://example.org/x)`;
+  assert.equal(
+    rewriteBody(body, 'CONTRIBUTING.md', routes, blob, (p) => p),
+    `[a](/code-of-conduct/#how-to-report) [b](${blob}DCO) [c](https://example.org/x)`,
+  );
+});
+
 test('assembles pulled pages with frontmatter and rewritten links', async () => {
   const { dir, opts } = run(() => ({}));
   await assemble(opts);
