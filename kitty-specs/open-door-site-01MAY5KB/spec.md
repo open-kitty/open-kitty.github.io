@@ -125,7 +125,7 @@ Governance and ways of working open with their own chapter art behind the title;
 | ID | Requirement | Status |
 | --- | --- | --- |
 | FR-101 | Adopt `@open-kitty/doc-toolkit` 0.11.0 and `@open-kitty/design` 0.2.0. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
-| FR-102 | Chapter masters in `art/chapters/` with credit (all rights reserved, K3::Wayfarer); only derivatives served. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
+| FR-102 | Chapter masters in `art/chapters/` with credit (Stijn Dejongh, generated with OpenAI image tools); only derivatives served. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
 | FR-103 | `title_backdrop` page art on governance and ways of working; `assets.titleBackdrop` default on foundations and, where fitting, values or history; plain elsewhere. Selection in the manifest/frontmatter. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
 | FR-104 | The stacked-table opt-in on descriptive tables only (D4). | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |
 | FR-105 | Footer group styling comes from Design; the site adds none. | Proposed (releases out: doc-toolkit 0.11.0, design 0.2.0) |

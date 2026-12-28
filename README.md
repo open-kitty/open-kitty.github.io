@@ -113,7 +113,7 @@ This site was built as the Spec Kitty mission `org-website-01MA4152`; see [`kitt
 
 ## Chapter art
 
-The chapter-header masters in [`art/chapters/`](art/chapters/) (governance, ways of working and the default) are Open Kitty artwork by K3::Wayfarer, approved for Operation Open Door, © the Open Kitty contributors, all rights reserved, like the other Purple Paws artwork; they are not covered by this repository's licence. Compressed or cropped derivatives for the site are allowed; do not redraw, regenerate, recolour or stretch them. See [`art/chapters/README.md`](art/chapters/README.md).
+The chapter-header masters in [`art/chapters/`](art/chapters/) (governance, ways of working and the default) are by Stijn Dejongh, generated with OpenAI image tools, for Operation Open Door. Compressed or cropped derivatives for the site are allowed; do not redraw, regenerate, recolour or stretch them. See [`art/chapters/README.md`](art/chapters/README.md).
 
 ## Banner
 

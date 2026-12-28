@@ -7,8 +7,9 @@
  * The catalogue keeps Doc Kitty's full 60rem column, so its grid shows as many
  * cards in a row as fit: Open Kitty Design 0.2.0's 36rem reading column is for
  * reading pages. This stylesheet is loaded on the ecosystem page only.
+ * Set on the root, so the header lines up with the wider column too.
  */
-main:has(.ok-ecosystem) {
+:root:has(.ok-ecosystem) {
   --dk-width-content: 60rem;
   --sl-content-width: 60rem;
 }
