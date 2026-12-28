@@ -22,7 +22,8 @@
  *   category: string,
  *   categoryId: string,
  *   url: string,
- *   note: (page: { source?: string }) => string,
+ *   label: string,
+ *   note: (page: { source?: string, url: string, label: string }) => string,
  * }} DiscussionCategory
  */
 
@@ -34,11 +35,11 @@ export const categories = {
     // From giscus.app, given by the Operator on 28 December 2026.
     categoryId: 'DIC_kwDOWYIjyc4DOgE5',
     url: 'https://github.com/orgs/open-kitty/discussions/categories/governance',
-    note: ({ source }) =>
+    // The text of the link to the category, shown right under "Discussing this page".
+    label: 'Governance discussions',
+    note: ({ source, url, label }) =>
       [
-        '## Discussing this page',
-        '',
-        'Comments on this page are public and go to the [Governance discussions](https://github.com/orgs/open-kitty/discussions/categories/governance) of the Open Kitty community. Question it, propose a change or raise an objection there.',
+        `Comments on this page are public and go to the [${label}](${url}) of the Open Kitty community. Question it, propose a change or raise an objection there.`,
         '',
         `A discussion does not change this page or the commitments it records. A change is adopted by consent, as [how we govern ourselves](/governance/#where-we-deliberate) describes, and is then made in ${
           source ? `[the page's source](${source})` : 'the page itself'
@@ -80,7 +81,9 @@ export function feedbackFor(target) {
 }
 
 /**
- * The note added to the end of a routed page, or ''.
+ * The note added to the end of a routed page, or '': a "Discussing this page"
+ * section that opens with a link to the page's category (its URL and name come
+ * from `categories` only), then the category's note, then any page extra.
  *
  * @param {string} target
  * @param {{ source?: string }} page the page's source document on GitHub, for a pulled page
@@ -88,6 +91,8 @@ export function feedbackFor(target) {
 export function noteFor(target, page = {}) {
   const route = pageRoutes[target];
   if (!route) return '';
-  const note = categories[route.category].note(page);
-  return `\n${note}${route.extra ? `\n> [!IMPORTANT]\n> ${route.extra}\n` : ''}`;
+  const { url, label, note } = categories[route.category];
+  // HTML, so the site stylesheet can address the link by class (src/styles/site.css).
+  const link = `<p class="ok-discuss-category"><a href="${url}">${label}</a></p>`;
+  return `\n## Discussing this page\n\n${link}\n\n${note({ ...page, url, label })}${route.extra ? `\n> [!IMPORTANT]\n> ${route.extra}\n` : ''}`;
 }

@@ -72,3 +72,15 @@ test('an authored page gets its route in its frontmatter, and may not set its ow
   const clash = run({ 'foundations.md': page('feedback: false\n') });
   await assert.rejects(assemble(clash.opts), /sets feedback; its route belongs in scripts\/discussion-routes\.mjs/);
 });
+
+test('a routed page opens "Discussing this page" with a link to its category, from the routes only', () => {
+  for (const [target, route] of Object.entries(pageRoutes)) {
+    const { url, label } = categories[route.category];
+    const note = noteFor(target, { source: 'https://example.org/src.md' });
+    const lines = note.trim().split('\n');
+    assert.equal(lines[0], '## Discussing this page', target);
+    assert.equal(lines[2], `<p class="ok-discuss-category"><a href="${url}">${label}</a></p>`, `${target}: the category link comes right under the heading`);
+    assert.match(note, /does not change this page or the commitments it records/, target);
+    assert.equal((note.match(/https:\/\/github\.com\/orgs\/open-kitty\/discussions\/categories\/[a-z-]+/g) ?? []).every((u) => u === url), true, `${target}: every category link is the route's`);
+  }
+});

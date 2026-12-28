@@ -7,17 +7,27 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 }
 
-.ok-repo {
-  align-content: start;
-  height: 100%;
+/*
+ * Every card in a row is as tall as the row (the grid stretches its items), and is
+ * a column: image, status, title, description, then the links, pushed to the
+ * bottom, so the links of a row line up.
+ */
+.ok-ecosystem .dk-hub__item {
+  display: flex;
 }
 
+.ok-repo.dk-hub__card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--dk-space-2xs);
+}
+
+/* The image at its natural ratio, from its width and height attributes: nothing is cropped. */
 .ok-repo__image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
   border-radius: var(--dk-radius-md);
   margin: 0;
 }
@@ -31,11 +41,12 @@
   margin: 0;
 }
 
-.ok-repo__links {
+.ok-repo .ok-repo__links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--dk-space-sm);
-  margin: var(--dk-space-xs) 0 0;
+  margin: auto 0 0;
+  padding-top: var(--dk-space-xs);
 }
 
 .ok-repo__link {
@@ -77,4 +88,36 @@
 .ok-ecosystem + p,
 p + .ok-ecosystem {
   margin-top: var(--dk-space-lg);
+}
+
+/* The jump list: the page's sections, as a row of links that wraps. */
+.ok-jump {
+  margin-top: var(--dk-space-lg);
+}
+
+.ok-jump .ok-jump__heading {
+  margin: 0;
+  font-size: var(--dk-text-sm);
+  font-weight: 600;
+  color: var(--dk-color-text-muted);
+}
+
+.ok-jump .ok-jump__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dk-space-2xs) var(--dk-space-md);
+  margin: var(--dk-space-2xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ok-jump .ok-jump__list li {
+  margin: 0;
+}
+
+.ok-jump .ok-jump__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-weight: 600;
 }
