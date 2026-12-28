@@ -39,7 +39,7 @@ export const categories = {
     label: 'Governance discussions',
     note: ({ source, url, label }) =>
       [
-        `Comments on this page are public and go to the [${label}](${url}) of the Open Kitty community. Question it, propose a change or raise an objection there.`,
+        `Comments on this page are public. They go to the ${label} of the Open Kitty community, linked above: question the page, propose a change or raise an objection there.`,
         '',
         `A discussion does not change this page or the commitments it records. A change is adopted by consent, as [how we govern ourselves](/governance/#where-we-deliberate) describes, and is then made in ${
           source ? `[the page's source](${source})` : 'the page itself'
@@ -82,8 +82,11 @@ export function feedbackFor(target) {
 
 /**
  * The note added to the end of a routed page, or '': a "Discussing this page"
- * section that opens with a link to the page's category (its URL and name come
- * from `categories` only), then the category's note, then any page extra.
+ * section. A page's extra warning comes first (the code of conduct's: never raise
+ * an incident in public), then the link to the page's category (its URL and name
+ * come from `categories` only), then the category's note, which says the
+ * comments are public and that a discussion does not change the page. The link
+ * appears once, so the machine-readable copies carry one link line.
  *
  * @param {string} target
  * @param {{ source?: string }} page the page's source document on GitHub, for a pulled page
@@ -92,7 +95,10 @@ export function noteFor(target, page = {}) {
   const route = pageRoutes[target];
   if (!route) return '';
   const { url, label, note } = categories[route.category];
-  // HTML, so the site stylesheet can address the link by class (src/styles/site.css).
-  const link = `<p class="ok-discuss-category"><a href="${url}">${label}</a></p>`;
-  return `\n## Discussing this page\n\n${link}\n\n${note({ ...page, url, label })}${route.extra ? `\n> [!IMPORTANT]\n> ${route.extra}\n` : ''}`;
+  // Plain Markdown, a paragraph of its own: the OKF export and the page data carry
+  // this text as written, so no HTML or styling hook goes into it. The site
+  // stylesheet presents the paragraph that follows the heading as the action.
+  const link = `[${label}](${url})`;
+  const extra = route.extra ? `> [!IMPORTANT]\n> ${route.extra}\n\n` : '';
+  return `\n## Discussing this page\n\n${extra}${link}\n\n${note({ ...page, url, label })}`;
 }

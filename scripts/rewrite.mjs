@@ -20,9 +20,10 @@ const SOURCE_KEYS = new Set(['description']);
  * @returns {{ data: { description?: string }, body: string }}
  */
 export function splitSourceFrontmatter(text, source) {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
-  if (!match) return { data: {}, body: text };
-  const data = parse(match[1]) ?? {};
+  // A byte-order mark, an empty block and a block that ends the file are frontmatter too.
+  const match = /^\uFEFF?---\r?\n(?:([\s\S]*?)\r?\n)?---[ \t]*(?:\r?\n|$)/.exec(text);
+  if (!match) return { data: {}, body: text.replace(/^\uFEFF/, '') };
+  const data = parse(match[1] ?? '') ?? {};
   if (typeof data !== 'object' || Array.isArray(data)) throw new Error(`[assemble] ${source}: frontmatter is not a mapping`);
   for (const [key, value] of Object.entries(data)) {
     if (!SOURCE_KEYS.has(key)) throw new Error(`[assemble] ${source}: frontmatter key "${key}" is not one the site reads (${[...SOURCE_KEYS].join(', ')})`);

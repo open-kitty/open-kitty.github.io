@@ -79,8 +79,15 @@ test('a routed page opens "Discussing this page" with a link to its category, fr
     const note = noteFor(target, { source: 'https://example.org/src.md' });
     const lines = note.trim().split('\n');
     assert.equal(lines[0], '## Discussing this page', target);
-    assert.equal(lines[2], `<p class="ok-discuss-category"><a href="${url}">${label}</a></p>`, `${target}: the category link comes right under the heading`);
+    // Right under the heading, or right after the page's extra warning.
+    const linkLine = lines.findIndex((l) => l.startsWith('['));
+    assert.equal(lines[linkLine], `[${label}](${url})`, `${target}: the category link is a line of its own`);
+    if (route.extra) assert.ok(lines.findIndex((l) => l.includes(route.extra)) < linkLine, `${target}: the warning comes before the link`);
+    else assert.equal(linkLine, 2, `${target}: the category link comes right under the heading`);
+    assert.ok(note.indexOf('Comments on this page are public') > note.indexOf(url), `${target}: the public disclosure follows the link`);
+    assert.equal(note.split(url).length - 1, 1, `${target}: the category is linked once`);
     assert.match(note, /does not change this page or the commitments it records/, target);
+    assert.doesNotMatch(note, /<[a-z]/i, `${target}: flat Markdown, no HTML, so the machine-readable copies stay clean`);
     assert.equal((note.match(/https:\/\/github\.com\/orgs\/open-kitty\/discussions\/categories\/[a-z-]+/g) ?? []).every((u) => u === url), true, `${target}: every category link is the route's`);
   }
 });
