@@ -381,3 +381,21 @@ Every performer reads this section. The Doc Kitty performer owns the final shape
 - Doc Kitty: next minor, 0.11.0.
 - Design: next minor, 0.2.0, declaring Doc Kitty `>=0.11.0 <0.12.0`.
 - The site adopts both in PR B.
+
+### 2.11 Contract amendments from the Doc Kitty performer (28 December, before its push)
+
+**Change (title backdrop).** On a backdrop page, the `dk:page-hero` host renders immediately **after** `</header>`, not inside `.dk-title__body`. `.dk-title__body` holds `h1#_top` and the `dk:metadata-band` host only. `validate-frontmatter` gives an advisory warning when both `hero_image` and `title_backdrop` are set.
+
+**Additions** (nothing renamed):
+
+- **Title backdrop:** the backdrop header is a named container, `dk-title`. It switches to the compact crop-above-text layout at 30rem.
+- **Tables:**
+  - `.dk-table-scroll` is the container `dk-table` and the only scroller.
+  - Doc Kitty emits the whole stacked state. The theme's cosmetic hook is `.dk-table--stack :is(td,th)[data-label]::before`.
+  - Brand-layer `tokens` feed the build-time `--dk-table-stack-below`; this is tested. The build warns when a `customCss` sheet declares that property.
+- **Footer:** the group heading `.dk-machine-data__heading` is an `h2`.
+
+**Decisions recorded:**
+
+- #565 (the root page's OKF link) is decided in ADR-0099: keep the section index, with a pin test. The performer is confirming with the Operator directly whether his "add 565" asked for a code change.
+- #566 (socialImage alt) is deferred. It changes the public theme contract and needs an ADR.
