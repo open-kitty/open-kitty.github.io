@@ -374,6 +374,7 @@ Every performer reads this section. The Doc Kitty performer owns the final shape
 - Every Markdown table sits in `<div class="dk-table-scroll" role="region" tabindex="0" aria-label="…">`.
 - An opted-in descriptive table also gets `class="dk-table--stack"`, with `data-label` on each body cell. The stacked layout applies below a breakpoint token, `--dk-table-stack-below`, which defaults to 40rem.
 - The opt-in syntax is the performer's design, recorded in an ADR.
+- *Clarified 28 Dec by the Doc Kitty performer:* CSS custom properties can't be used in `@media` or `@container` conditions. So Doc Kitty reads `--dk-table-stack-below` at **build time** from a theme's `tokens` object (default 40rem). It emits the stacked layout as a container query on `.dk-table-scroll`, and also emits the property for reference. Setting the value in a `customCss` file does not move the breakpoint. Design and the site treat it as Doc Kitty's default.
 
 **Releases.** The Operator cuts every tag and release.
 - Doc Kitty: next minor, 0.11.0.
