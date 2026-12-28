@@ -57,7 +57,8 @@ test('a pulled page carries its route and note, and links its source', async () 
   assert.doesNotMatch(history, /^feedback:/m);
   assert.doesNotMatch(history, /Discussing this page/);
   const coc = fs.readFileSync(path.join(dir, '.build/docs/code-of-conduct.md'), 'utf8');
-  assert.match(coc, /Do not report an incident in a discussion/);
+  assert.match(coc, /Do not raise an incident in a discussion thread/);
+  assert.match(coc, /Report content/);
 });
 
 test('an authored page gets its route in its frontmatter, and may not set its own', async () => {
