@@ -327,3 +327,12 @@ The Lab lander lands each PR on the Operator's direct confirmation. Nobody pushe
 | **D2** | Where the masters live, and their licence and credit | open-kitty/.github `assets/`, all rights reserved, credited to K3::Wayfarer as for Purple Paws. This needs push access to .github in this session, a scope addition |
 | **D3** | Where the homepage invitations come from | The .github README, as content |
 | **D4** | Stacked mobile tables | Follow-up. The scroll wrapper only if overflow is shown |
+
+### 2.9 Operator rulings (28 December 2026)
+
+| | Ruling |
+| --- | --- |
+| **D1** | **Route 1.** `title_backdrop` becomes a Doc Kitty capability, and Open Kitty Design styles it. Route 0 serves only as the qualification spike. |
+| **D2** | **Site repository.** The three PNG masters live in open-kitty.github.io at full resolution, with their credit: all rights reserved, by K3::Wayfarer. Only optimised derivatives are served. No change to .github assets. |
+| **D3** | **README content.** The two homepage invitations, to explore the ecosystem and to join the discussions, come from open-kitty/.github `README.md` near the top, through a small content PR. The site only lays them out. |
+| **D4** | **Stacked mobile tables are in scope now.** Doc Kitty adds an opt-in, per-table stacked-row presentation for descriptive tables on narrow screens. It keeps native table semantics and header/value labels, and it is tested with assistive technology. Comparison matrices and unmarked tables stay in a labelled, focusable scroll region. |
