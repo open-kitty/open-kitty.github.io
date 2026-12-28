@@ -4,6 +4,32 @@
  * Pure functions: no file system access, so they are unit-tested directly.
  */
 import path from 'node:path';
+import { parse } from 'yaml';
+
+/** The frontmatter keys a page in open-kitty/.github may set for the site. */
+const SOURCE_KEYS = new Set(['description']);
+
+/**
+ * Split a source page into its own frontmatter and its body. A page in
+ * open-kitty/.github may carry a leading YAML block with the site metadata that
+ * belongs to the page (its `description`); any other key is refused, so nothing is
+ * silently ignored.
+ *
+ * @param {string} text
+ * @param {string} source the page's path in .github, for messages
+ * @returns {{ data: { description?: string }, body: string }}
+ */
+export function splitSourceFrontmatter(text, source) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
+  if (!match) return { data: {}, body: text };
+  const data = parse(match[1]) ?? {};
+  if (typeof data !== 'object' || Array.isArray(data)) throw new Error(`[assemble] ${source}: frontmatter is not a mapping`);
+  for (const [key, value] of Object.entries(data)) {
+    if (!SOURCE_KEYS.has(key)) throw new Error(`[assemble] ${source}: frontmatter key "${key}" is not one the site reads (${[...SOURCE_KEYS].join(', ')})`);
+    if (typeof value !== 'string' || !value.trim()) throw new Error(`[assemble] ${source}: frontmatter "${key}" must be non-empty text`);
+  }
+  return { data, body: text.slice(match[0].length).replace(/^(?:[ \t]*\r?\n)*/, '') };
+}
 
 /** Route of a docs-tree target: README.md -> '/', values.md -> '/values/'. */
 export function routeOf(target) {
@@ -60,11 +86,13 @@ export function rewriteBody(body, source, routes, blobBase, onAsset) {
     .join('');
 }
 
-/** Serialise a flat frontmatter object (strings only) as YAML, quoting every value. */
+/**
+ * Serialise a flat frontmatter object as YAML. Strings are quoted, booleans stay
+ * booleans, and an object is written as JSON, which is YAML too.
+ */
 export function frontmatter(fields) {
   const lines = Object.entries(fields)
     .filter(([, v]) => v !== undefined && v !== null && v !== '')
-    // An object (a page's `feedback` route) is written as JSON, which is YAML too.
-    .map(([k, v]) => `${k}: ${JSON.stringify(typeof v === 'object' ? v : String(v))}`);
+    .map(([k, v]) => `${k}: ${JSON.stringify(typeof v === 'object' || typeof v === 'boolean' ? v : String(v))}`);
   return `---\n${lines.join('\n')}\n---\n\n`;
 }

@@ -13,6 +13,7 @@
  * Outputs (all generated, all gitignored):
  *   .build/docs/              the docs tree the site renders
  *   .build/ecosystem.json     the validated catalogue, for src/pages/ecosystem.astro
+ *   .build/social-preview.png the site's share image, sized for the card (src/theme.mjs)
  *   public/foundation-assets/ images referenced by pulled-in pages
  *   public/ecosystem/         the catalogue's card images, resized
  */
@@ -23,7 +24,8 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { feedbackFor, noteFor } from './discussion-routes.mjs';
 import { pulledPages, SOURCE_REPO_BLOB } from './pages.manifest.mjs';
-import { dropFirstH1, frontmatter, rewriteBody, routeOf } from './rewrite.mjs';
+import { writeShareImage } from './share-image.mjs';
+import { dropFirstH1, frontmatter, rewriteBody, routeOf, splitSourceFrontmatter } from './rewrite.mjs';
 
 /** This repository on GitHub, where a page in content/ is changed. */
 const SITE_REPO_BLOB = 'https://github.com/open-kitty/open-kitty.github.io/blob/main/';
@@ -104,17 +106,24 @@ export async function assemble({ source, content, out, publicDir, catalogue, now
       fs.copyFileSync(from, to);
       return `/foundation-assets/${assetPath}`;
     };
-    const body = rewriteBody(dropFirstH1(fs.readFileSync(abs, 'utf8')), page.source, routes, SOURCE_REPO_BLOB, onAsset);
-    const fm = frontmatter({
+    const own = splitSourceFrontmatter(fs.readFileSync(abs, 'utf8'), page.source);
+    const body = rewriteBody(dropFirstH1(own.body), page.source, routes, SOURCE_REPO_BLOB, onAsset);
+    const fields = {
       okf_version: page.target === 'README.md' ? '0.2' : undefined,
       title: page.title,
-      description: page.description,
+      // The page's own description in .github wins; the manifest's is the fallback.
+      description: own.data.description ?? page.description,
       doc_status: 'active',
       updated: lastCommitDate(source, page.source) ?? now.toISOString(),
       kind: page.kind,
       resource: SOURCE_REPO_BLOB + page.source,
       feedback: feedbackFor(page.target),
-    });
+    };
+    // The manifest may add page-level frontmatter, never replace what the assembly owns.
+    for (const key of Object.keys(page.frontmatter ?? {})) {
+      if (key in fields) throw new Error(`[assemble] ${page.target}: manifest frontmatter may not set ${key}`);
+    }
+    const fm = frontmatter({ ...fields, ...page.frontmatter });
     const note = noteFor(page.target, { source: SOURCE_REPO_BLOB + page.source });
     fs.writeFileSync(path.join(docs, page.target), fm + (note ? body.replace(/\s*$/, '\n') + note : body));
   }
@@ -133,6 +142,7 @@ export async function assemble({ source, content, out, publicDir, catalogue, now
     repositories = await buildCatalogue({ file: cataloguePath, imageRoot: source, publicDir });
   }
   fs.writeFileSync(path.join(out, 'ecosystem.json'), JSON.stringify({ repositories }, null, 2));
+  await writeShareImage({ source, out: path.join(out, 'social-preview.png') });
   return { pages: pulledPages.length + authored.size, repositories: repositories.length };
 }
 

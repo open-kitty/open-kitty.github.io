@@ -1,0 +1,58 @@
+---
+/*
+ * The site's `dk:metadata-band` slot body (theme layer, src/theme.mjs).
+ *
+ * Every page but the site root gets Doc Kitty's own band, with the props and the
+ * published-page test its carrier (PageTitle.astro) uses, so those pages are
+ * unchanged. The root gets a quieter band: the status and the date as plain muted
+ * text, without the description, which the homepage's lead already says and which
+ * stays in the head (`description`, `og:description`) and the machine endpoints.
+ *
+ * "The root" is decided by a generic predicate, the page's path equalling the site
+ * base, never by a page name. The `data-ok-root` marker it sets is what scopes the
+ * homepage layout in src/styles/site.css.
+ */
+import type { Props as StarlightRoute } from '@astrojs/starlight/props';
+import { isPublished } from '@open-kitty/doc-toolkit';
+import MetadataBand from '@open-kitty/doc-toolkit/components/slots/MetadataBand.astro';
+
+const route = (Astro.locals as unknown as { starlightRoute: StarlightRoute }).starlightRoute;
+const data = route.entry.data as unknown as { doc_status?: string; updated?: Date; description?: string };
+const show = isPublished(data as Parameters<typeof isPublished>[0]);
+
+const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const isRoot = withSlash(Astro.url.pathname) === withSlash(import.meta.env.BASE_URL);
+const status = data.doc_status ?? 'draft';
+const updatedIso = data.updated ? new Date(data.updated).toISOString().slice(0, 10) : undefined;
+---
+
+{
+  show &&
+    (isRoot ? (
+      <p class="ok-band-quiet" data-ok-root data-doc-status={status}>
+        <span class="ok-band-quiet__status">
+          <span class="sr-only">Document status: </span>
+          {status}
+        </span>
+        {updatedIso && (
+          <>
+            {' · '}
+            <time datetime={updatedIso}>Updated {updatedIso}</time>
+          </>
+        )}
+      </p>
+    ) : (
+      <MetadataBand docStatus={data.doc_status} updated={data.updated} description={data.description} />
+    ))
+}
+
+<style>
+  .ok-band-quiet {
+    margin: var(--dk-space-3xs, 0.25rem) 0 var(--dk-space-md, 1.5rem);
+    font-size: var(--dk-text-xs);
+    color: var(--dk-color-text-muted);
+  }
+  .ok-band-quiet__status {
+    text-transform: capitalize;
+  }
+</style>
