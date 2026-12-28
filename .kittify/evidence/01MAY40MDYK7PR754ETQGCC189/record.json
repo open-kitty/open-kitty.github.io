@@ -1,0 +1,8 @@
+{
+  "event": "completed",
+  "invocation_id": "01MAY40MDYK7PR754ETQGCC189",
+  "completed_at": "2026-12-28T11:09:27.241018+00:00",
+  "outcome": "done",
+  "closed_by": "agent",
+  "evidence_ref": ".open-door/grounding-and-approach.md"
+}
