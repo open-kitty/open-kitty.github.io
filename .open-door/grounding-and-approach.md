@@ -375,6 +375,7 @@ Every performer reads this section. The Doc Kitty performer owns the final shape
 - An opted-in descriptive table also gets `class="dk-table--stack"`, with `data-label` on each body cell. The stacked layout applies below a breakpoint token, `--dk-table-stack-below`, which defaults to 40rem.
 - The opt-in syntax is the performer's design, recorded in an ADR.
 - *Clarified 28 Dec by the Doc Kitty performer:* CSS custom properties can't be used in `@media` or `@container` conditions. So Doc Kitty reads `--dk-table-stack-below` at **build time** from a theme's `tokens` object (default 40rem). It emits the stacked layout as a container query on `.dk-table-scroll`, and also emits the property for reference. Setting the value in a `customCss` file does not move the breakpoint. Design and the site treat it as Doc Kitty's default.
+- *Amended 28 Dec:* the Operator ruled that the Open Kitty overlay sets `--dk-width-content: 33rem` (about 78 DINish characters). With that column, the 40rem default would stack opted-in tables at every viewport. So `openKittyTheme` sets `tokens: {'--dk-table-stack-below': '30rem'}`, provided the Doc Kitty performer confirms that `extends`-merged brand tokens feed the build-time value. Doc Kitty emits the whole stacked state, including the `data-label` content, under one named container query. The theme adds cosmetics only, with no breakpoint of its own.
 
 **Releases.** The Operator cuts every tag and release.
 - Doc Kitty: next minor, 0.11.0.
