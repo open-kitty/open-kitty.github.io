@@ -12,7 +12,16 @@ export const DOCS_DIR = '.build/docs';
 export const sidebar = [
   { label: 'Home', slug: '' },
   { label: 'Ecosystem', link: '/ecosystem/' },
-  { label: 'Community', slug: 'community' },
+  {
+    label: 'Take part',
+    items: [
+      { label: 'Community', slug: 'community' },
+      { label: 'Contributing', slug: 'contributing' },
+      { label: 'Getting help', slug: 'support' },
+      { label: 'Security', slug: 'security' },
+      { label: 'Accessibility', slug: 'accessibility' },
+    ],
+  },
   {
     label: 'About',
     items: [

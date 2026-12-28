@@ -68,6 +68,35 @@ export const pulledPages = [
     description: 'What we expect of everyone who takes part in Open Kitty, what counts as harassment, and how to report it.',
     kind: 'Reference',
   },
+  {
+    source: 'CONTRIBUTING.md',
+    target: 'contributing.md',
+    title: 'Contributing to Open Kitty',
+    description:
+      'How to take part: where questions, issues and pull requests belong, AI-assisted work, rights and provenance, and signing off under the DCO.',
+    kind: 'How-To',
+  },
+  {
+    source: 'SUPPORT.md',
+    target: 'support.md',
+    title: 'Getting help',
+    description: 'Where to ask a question, share an idea, report a defect, or raise a security, conduct or accessibility concern.',
+    kind: 'Reference',
+  },
+  {
+    source: 'SECURITY.md',
+    target: 'security.md',
+    title: 'Security policy',
+    description: 'How to report a vulnerability in an Open Kitty project privately, what to include, what to expect, and what is in scope.',
+    kind: 'Reference',
+  },
+  {
+    source: 'ACCESSIBILITY.md',
+    target: 'accessibility.md',
+    title: 'Accessibility',
+    description: 'What we aim for and check, the limitations we know of, and how to tell us about a barrier. We claim no conformance.',
+    kind: 'Reference',
+  },
 ];
 
 /** The repository the pulled pages come from, for links to files that are not pulled in. */

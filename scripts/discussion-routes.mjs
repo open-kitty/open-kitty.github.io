@@ -65,6 +65,12 @@ export const pageRoutes = {
   },
   'foundations.md': { category: 'governance' },
   'ways-of-working.md': { category: 'governance' },
+  'contributing.md': { category: 'governance' },
+  'security.md': {
+    category: 'governance',
+    extra:
+      'Do not report a vulnerability in a discussion thread: discussions are public. Report it privately, as [reporting a vulnerability](/security/#reporting-a-vulnerability) describes.',
+  },
 };
 
 /**
