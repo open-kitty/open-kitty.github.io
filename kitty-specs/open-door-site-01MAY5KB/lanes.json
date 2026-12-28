@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "mission_slug": "open-door-site-01MAY5KB",
+  "mission_id": "01MAY5KB24NZZDWPSCMSYD4RSW",
+  "mission_branch": "issue-21-open-door",
+  "target_branch": "issue-21-open-door",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02",
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP06"
+      ],
+      "write_scope": [
+        ".github/workflows/site.yml",
+        "README.md",
+        "art/chapters/",
+        "astro.config.mjs",
+        "package-lock.json",
+        "package.json",
+        "scripts/assemble.mjs",
+        "scripts/check-a11y.mjs",
+        "scripts/discussion-routes.mjs",
+        "scripts/pages.manifest.mjs",
+        "scripts/rewrite.mjs",
+        "scripts/tests/assemble.test.mjs",
+        "scripts/tests/discussion-routes.test.mjs",
+        "scripts/verify-site.mjs",
+        "src/components/RepositoryCards.astro",
+        "src/components/SiteMetadataBand.astro",
+        "src/pages/ecosystem.astro",
+        "src/styles/ecosystem.css",
+        "src/styles/site.css",
+        "src/theme.mjs"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-28T11:15:04.445763+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [
+    "WP05",
+    "WP06"
+  ],
+  "planning_commit_sha": "390d95bad243c9ea1e3a72684827c5fbf87b4774"
+}

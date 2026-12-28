@@ -1,0 +1,116 @@
+{
+  "event_count": 17,
+  "last_event_id": "01MAY79ZEY5PNHE8R3EWYY5GN8",
+  "materialized_at": "2026-12-28T11:41:53.502377+00:00",
+  "mission_number": "",
+  "mission_slug": "open-door-site-01MAY5KB",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 0,
+    "for_review": 5,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 1
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "user",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "lane": "for_review",
+      "last_event_id": "01MAY6VXWGHZ68Q38ZVXPA3YVF",
+      "last_transition_at": "2026-12-28T11:34:13.136443+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-28T11:34:09Z – unknown – Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: cd997fb "
+      ],
+      "provider": "__resolved_provider_absent__",
+      "role": "implementer",
+      "subtasks": {
+        "T001": "done",
+        "T002": "done"
+      }
+    },
+    "WP02": {
+      "actor": "user",
+      "force_count": 1,
+      "lane": "for_review",
+      "last_event_id": "01MAY79JQTJZMBJDX2CFK58N4B",
+      "last_transition_at": "2026-12-28T11:41:40.474351+00:00",
+      "notes": [
+        "- 2026-12-28T11:41:37Z – unknown – Implemented before the lifecycle was recorded; commits on issue-21-open-door (8a131ac dbdfdd4 d8fc687 925d37a )"
+      ],
+      "subtasks": {
+        "T003": "done",
+        "T004": "done",
+        "T005": "done",
+        "T006": "done"
+      }
+    },
+    "WP03": {
+      "actor": "user",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "lane": "for_review",
+      "last_event_id": "01MAY6W4TV7VC122W5R9HK0041",
+      "last_transition_at": "2026-12-28T11:34:20.251758+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-28T11:34:16Z – unknown – Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: d8fc687 155a0d7 "
+      ],
+      "provider": "__resolved_provider_absent__",
+      "role": "implementer",
+      "subtasks": {
+        "T007": "done",
+        "T008": "done"
+      }
+    },
+    "WP04": {
+      "actor": "user",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "lane": "for_review",
+      "last_event_id": "01MAY6WCFKN36BDVFECJ01R10E",
+      "last_transition_at": "2026-12-28T11:34:28.083381+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "- 2026-12-28T11:34:24Z – unknown – Implemented before the lifecycle was recorded; implementation commits on issue-21-open-door: 21117fe "
+      ],
+      "provider": "__resolved_provider_absent__",
+      "role": "implementer",
+      "subtasks": {
+        "T009": "done",
+        "T010": "done"
+      }
+    },
+    "WP05": {
+      "actor": "user",
+      "force_count": 1,
+      "lane": "for_review",
+      "last_event_id": "01MAY79ZEY5PNHE8R3EWYY5GN8",
+      "last_transition_at": "2026-12-28T11:41:53.502377+00:00",
+      "notes": [
+        "- 2026-12-28T11:41:50Z – unknown – Implemented before the lifecycle was recorded; commits on issue-21-open-door (df91acf d27fbb6 67423d6 )"
+      ],
+      "subtasks": {
+        "T011": "done",
+        "T012": "done"
+      }
+    },
+    "WP06": {
+      "actor": "finalize-tasks",
+      "force_count": 0,
+      "lane": "planned",
+      "last_event_id": "01MAY5RVEQ6WRQ0R2ZX75QFEYH",
+      "last_transition_at": "2026-12-28T11:15:03.767088+00:00"
+    }
+  }
+}
