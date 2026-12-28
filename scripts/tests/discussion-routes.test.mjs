@@ -34,7 +34,7 @@ test('every route names a known category with a giscus node id', () => {
   for (const route of Object.values(pageRoutes)) {
     const category = categories[route.category];
     assert.ok(category, `unknown category ${route.category}`);
-    assert.match(category.categoryId, /^(DIC_|PENDING_)/);
+    assert.match(category.categoryId, /^DIC_[A-Za-z0-9_-]+$/);
   }
 });
 
