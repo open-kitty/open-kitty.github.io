@@ -76,7 +76,7 @@ npm run check:a11y      # axe on the built site, light and dark (needs a Playwri
 
 The site's theme (`src/theme.mjs`) layers on the Open Kitty theme from `@open-kitty/design`: it adds the share image, the site stylesheet (`src/styles/site.css`) and the band under the page title (`src/components/SiteMetadataBand.astro`). The homepage layout (the organisation card beside the lead, the invitations as actions, a quieter band) applies to the site root, found from the page's path, never from a page name.
 
-Reading pages use Open Kitty Design's reading column (36rem). The homepage and the ecosystem catalogue keep Doc Kitty's full 60rem column, so the organisation card sits beside the lead and the catalogue shows several cards in a row (`src/styles/site.css`, `src/styles/ecosystem.css`).
+Reading pages use Open Kitty Design's reading column (48rem, with 18px text on wide screens). The homepage and the ecosystem catalogue keep Doc Kitty's full 60rem column and 16px text, so the organisation card sits beside the lead and the catalogue shows several cards in a row (`src/styles/site.css`, `src/styles/ecosystem.css`).
 
 ### Chapter art behind a page title
 
