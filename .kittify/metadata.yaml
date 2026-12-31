@@ -4,11 +4,15 @@
 
 spec_kitty:
   schema_version: 3
-  version: 4.0.0rc9
+  version: 4.0.0rc10
   initialized_at: '2026-12-18T07:33:47.106427+00:00'
-  last_upgraded_at:
+  last_upgraded_at: '2026-12-31T12:35:46.433684+00:00'
   schema_capabilities:
     canonical_context: true
     event_log_authority: true
     ownership_manifest: true
     thin_shims: true
+environment:
+  python_version: ''
+  platform: ''
+  platform_version: ''
