@@ -8,15 +8,16 @@
  */
 
 /*
- * The homepage keeps Doc Kitty's full 60rem column. Open Kitty Design 0.2.0 sets
- * the reading column to 36rem (--dk-width-content), right for reading pages; the
- * guildhall homepage lays the organisation card beside the lead and needs the
- * width it was approved at. It is set on the root, not on main, because Doc
+ * The homepage keeps Doc Kitty's full 60rem column and 16px text. Open Kitty
+ * Design 0.3.0 sets a 48rem reading column (--dk-width-content) with 18px prose
+ * (--ok-prose-size), right for reading pages; the guildhall homepage lays the
+ * organisation card beside the lead and needs the size it was approved at. It is set on the root, not on main, because Doc
  * Kitty lines the header's search up with the column from outside main.
  */
 :root:has([data-ok-root]) {
   --dk-width-content: 60rem;
   --sl-content-width: 60rem;
+  --ok-prose-size: 1rem;
 }
 
 /*
