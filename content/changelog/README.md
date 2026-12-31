@@ -3,7 +3,7 @@ okf_version: "0.2"
 title: Changelog
 description: Dated accounts of what changed across the Open Kitty ecosystem, what it means for you, and what is still open.
 doc_status: active
-updated: 2026-12-31T12:00:00Z
+updated: 2026-12-31T21:30:00Z
 kind: Hub
 ---
 

@@ -1,18 +1,18 @@
 ---
 title: What is next for Open Kitty?
-description: "Where we are heading in 2027: a matching set of releases, an execution service, and Charter and Events that let you choose where your information is kept."
+description: "Where we are heading in 2027: parts that work for people who did not build them, an execution service, and more choice in where your information is kept."
 doc_status: active
-updated: 2026-12-31T12:00:00Z
+updated: 2026-12-31T21:30:00Z
 kind: Explanation
 ---
 
 We are moving from taking things apart to putting them to use. This page is for anyone who uses our tools, or is waiting for the right moment to start. It describes direction, not dates or promises. For what already happened, read the [changelog](./changelog/README.md).
 
-## First: a set that works together
+## First: a set that works for you, too
 
-Charter, Events, Open Packs and Doc Kitty have final releases. Spec Kitty 4.0 is still in release candidates, with final refinement work to follow. We want one matching set of releases, and then to do real work with it: write something, build something, and publish what breaks.
+Spec Kitty 4.0.0, Charter 0.3.0, Events 13.0.0 and Open Packs 0.8.1 are built to work together. Our own trial runs held, on one platform and with AI agents doing the work. Next, we want people who did not build these parts to do real work with them: write something, build something, and tell us what breaks. We will publish what we learn.
 
-Until that works for someone who did not build it, everything below comes second.
+Until that works, everything below comes second. Some refinement of Spec Kitty 4.0 belongs to this step.
 
 ## An execution service
 
@@ -26,7 +26,7 @@ This is a direction, with a design that is [still a candidate](https://open-kitt
 
 ## Your information, where you want it
 
-One principle guides the next work on Charter and Events: [information should outlive the applications entrusted with it](https://open-kitty.github.io/wayfinder/context/principles/).
+One principle guides the next work on Charter and Events: [information should outlive the applications entrusted with it](https://open-kitty.github.io/wayfinder/context/principles/). That is an ambition, not something we have achieved.
 
 Charter and Events both keep their information as files, in a folder you point them to. We want to go further, in this order:
 
