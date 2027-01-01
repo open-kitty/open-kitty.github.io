@@ -12,7 +12,3 @@ spec_kitty:
     event_log_authority: true
     ownership_manifest: true
     thin_shims: true
-environment:
-  python_version: ''
-  platform: ''
-  platform_version: ''
