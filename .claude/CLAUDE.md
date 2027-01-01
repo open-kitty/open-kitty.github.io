@@ -1,7 +1,7 @@
 @../AGENTS.md
 
 <!-- spec-kitty:orientation -->
-**Spec Kitty v4.0.0rc10** - project: open-kitty.github.io (healthy)
+**Spec Kitty v4.0.0** - project: open-kitty.github.io (healthy)
 
 Two usage patterns:
 - **Full mission** (spec -> plan -> tasks -> implement -> review -> merge):
