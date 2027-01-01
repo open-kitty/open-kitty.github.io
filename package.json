@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "The Open Kitty organisation site at https://open-kitty.github.io/, built with the published @open-kitty/doc-toolkit from the content of open-kitty/.github and this repository's content/ tree.",
+  "packageManager": "pnpm@11.22.0",
   "engines": {
     "node": ">=22.22.0"
   },
