@@ -12,6 +12,8 @@ export const DOCS_DIR = '.build/docs';
 export const sidebar = [
   { label: 'Home', slug: '' },
   { label: 'Ecosystem', link: '/ecosystem/' },
+  { label: 'What is next', slug: 'whats-next' },
+  { label: 'Changelog', slug: 'changelog' },
   {
     label: 'Take part',
     items: [
