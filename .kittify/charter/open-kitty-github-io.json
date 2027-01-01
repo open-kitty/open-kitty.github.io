@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "packs": [
+    {
+      "packId": "general-purpose"
+    },
+    {
+      "packId": "javascript"
+    },
+    {
+      "packId": "spec-kitty-internal"
+    }
+  ],
+  "environment": {
+    "facts": [
+      {
+        "facet": "foundation::language",
+        "values": [
+          "css",
+          "html",
+          "javascript",
+          "typescript"
+        ]
+      }
+    ]
+  },
+  "projectWide": {
+    "directive": [
+      "DIRECTIVE_047",
+      "DIRECTIVE_056"
+    ],
+    "styleguide": [
+      "ai-writing-tells",
+      "docs-accessibility",
+      "plain-language",
+      "publication-authority"
+    ]
+  },
+  "selected": {
+    "agent_profile": [
+      "comms-cleo",
+      "curator-carla",
+      "designer-dagmar",
+      "diagram-daisy",
+      "frontend-freddy",
+      "generic-agent",
+      "lexical-larry",
+      "node-norris",
+      "reviewer-renata",
+      "scribe-sally",
+      "synthesizer-sam"
+    ],
+    "directive": [
+      "ALIGN_WITH_WAYFINDER",
+      "DIRECTIVE_003",
+      "DIRECTIVE_010",
+      "DIRECTIVE_024",
+      "DIRECTIVE_030",
+      "DIRECTIVE_037",
+      "DIRECTIVE_045",
+      "DIRECTIVE_047",
+      "DIRECTIVE_050",
+      "DIRECTIVE_051",
+      "DIRECTIVE_056"
+    ],
+    "mission_type": [
+      "documentation",
+      "plan",
+      "research",
+      "software-dev"
+    ],
+    "procedure": [
+      "audience-oriented-drafting",
+      "orient-on-entering-work",
+      "pull-request-delivery"
+    ],
+    "styleguide": [
+      "ai-writing-tells",
+      "css-conventions",
+      "docs-accessibility",
+      "html-conventions",
+      "plain-language",
+      "professional-communications",
+      "publication-authority"
+    ],
+    "toolguide": [
+      "javascript-supply-chain"
+    ]
+  }
+}
