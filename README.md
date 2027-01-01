@@ -20,6 +20,8 @@ Pages marked `doc_status: draft` are not published: the workflow sets `DK_PUBLIS
 
 The committed Spec Kitty files (`.kittify/`, `.claude/`, `kitty-specs/`) are the record of how this site was built with Spec Kitty. They hold no credentials and no machine-specific settings: the host-derived `node_id` and `build_id` and the generating machine's `environment` block are left out (see open-kitty/spec-kitty#7907). Spec Kitty regenerates them locally if it needs them; do not commit them.
 
+This repository has chosen a set of guidance, served by [Charter](https://github.com/open-kitty/spec-kitty-charter), for writing and building the site. [`.kittify/charter/README.md`](.kittify/charter/README.md) says what it holds and how to set it up on your machine. Using it is optional.
+
 ### Add a repository to the ecosystem page
 
 Add an entry to `ecosystem.yaml` in open-kitty/.github:
