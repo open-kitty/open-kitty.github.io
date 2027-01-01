@@ -88,7 +88,7 @@ export async function checkA11y(root) {
   const server = /** @type {http.Server} */ (await serve(root));
   const { port } = /** @type {import('node:net').AddressInfo} */ (server.address());
   const origin = `http://127.0.0.1:${port}`;
-  // CHROMIUM_PATH: a Chromium other than the one `npx playwright install` puts in place.
+  // CHROMIUM_PATH: a Chromium other than the one `pnpm exec playwright install` puts in place.
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const failures = [];
   const notes = new Map();

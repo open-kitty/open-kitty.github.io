@@ -64,15 +64,15 @@ The toolkit is published on GitHub Packages, which needs a token with `read:pack
 
 ```sh
 git clone https://github.com/open-kitty/.github .github-content    # the content (gitignored)
-npm ci
-npm run assemble        # reads .github-content/ (content and ecosystem.yaml)
-npm run validate        # frontmatter and links in the assembled tree
-npm run dev             # or: npm run build && npm run preview
-npm test                # unit tests for the assembly and the catalogue
-npm run check:a11y      # axe on the built site, light and dark (needs a Playwright Chromium)
+pnpm install --frozen-lockfile
+pnpm run assemble       # reads .github-content/ (content and ecosystem.yaml)
+pnpm run validate       # frontmatter and links in the assembled tree
+pnpm run dev            # or: pnpm run build && pnpm run preview
+pnpm test               # unit tests for the assembly and the catalogue
+pnpm run check:a11y     # axe on the built site, light and dark (needs a Playwright Chromium)
 ```
 
-`npm run check:a11y` uses Playwright's Chromium (`npx playwright install chromium`); set `CHROMIUM_PATH` to use another Chromium.
+`pnpm run check:a11y` uses Playwright's Chromium (`pnpm exec playwright install chromium`); set `CHROMIUM_PATH` to use another Chromium.
 
 ## Look and layout
 

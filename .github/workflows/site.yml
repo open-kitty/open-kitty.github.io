@@ -65,31 +65,35 @@ jobs:
           # Full history, so each pulled-in page carries its own last-updated date.
           fetch-depth: 0
           persist-credentials: false
+      - name: Set up pnpm
+        # The version is the `packageManager` field of package.json.
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - name: Set up Node 22 with the GitHub Packages registry
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: '@open-kitty'
-          cache: npm
+          cache: pnpm
       - name: Install
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm ci
+        # Exactly what pnpm-lock.yaml records.
+        run: pnpm install --frozen-lockfile
       - name: Unit tests
-        run: npm test
+        run: pnpm test
       - name: Assemble the docs tree and the ecosystem catalogue
         # The catalogue is open-kitty/.github's ecosystem.yaml. A missing or
         # invalid catalogue fails the build, naming the problem.
-        run: npm run assemble -- --source .github-content
+        run: pnpm run assemble --source .github-content
       - name: Validate frontmatter and source links
-        run: npm run validate
+        run: pnpm run validate
       - name: Build
-        run: npm run build
+        run: pnpm run build
       - name: Check no path shadows a project site
         run: node scripts/check-reserved-paths.mjs dist --catalogue .github-content/ecosystem.yaml
       - name: Check links in the built site
-        run: npm run check:built-links
+        run: pnpm run check:built-links
       # The chapter-art masters are all rights reserved: only Astro's derivatives are published.
       - name: Check no chapter-art master is published
         run: |
@@ -99,9 +103,9 @@ jobs:
           done
       # Site #2: axe on every published page, light and dark, wide and narrow.
       - name: Install Chromium for the accessibility check
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
       - name: Check accessibility in the built site
-        run: npm run check:a11y
+        run: pnpm run check:a11y
       - name: Upload the Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1

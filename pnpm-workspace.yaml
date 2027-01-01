@@ -1,0 +1,5 @@
+# pnpm settings for the site. pnpm runs no dependency install script unless it is
+# allowed here; sharp (Astro's image service, and the ecosystem cards) is the only
+# one the site needs.
+allowBuilds:
+  sharp: true

@@ -23,7 +23,7 @@ export const siteTheme = {
   extends: openKittyTheme,
   customCss: [here('./styles/site.css')],
   assets: {
-    // Written by scripts/assemble.mjs; run `npm run assemble` before a build.
+    // Written by scripts/assemble.mjs; run `pnpm run assemble` before a build.
     socialImage: here('../.build/social-preview.png'),
     // The default chapter art, for a page that sets `title_backdrop: true`
     // (ADR-0097): the master in art/chapters/; only Astro's derivatives are served.
