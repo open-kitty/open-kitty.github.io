@@ -48,7 +48,7 @@ curl -sS -X PUT -H "$auth" -H 'If-None-Match: *' -H 'Content-Type: application/j
   -o /dev/null -w '%{http_code}\n' "$api/activations/open-kitty-github-io"
 ```
 
-`201` means it was created. `412` means you already have an activation with this name, and nothing was changed.
+`201` means it was created. `412` means you already have an activation with this name, and nothing was changed: [update it](#change-it) instead.
 
 ## Check and use it
 
@@ -65,6 +65,50 @@ Spec Kitty itself is not connected to Charter here. Connecting it means committi
 
 ## Change it
 
-Propose the change to `open-kitty-github-io.json` in a pull request and say why. A maintainer ratifies it by merging. After that, everyone updates their own service: read the activation's current revision, then send the file again with `If-Match` set to that revision instead of `If-None-Match`.
+Propose the change to `open-kitty-github-io.json` in a pull request and say why. Keep each list sorted, capitals before small letters, because the service stores it that way. A maintainer ratifies the change by merging it.
+
+Merging does not update anyone's service. After a change, update yours:
+
+1. Pull the change. If this page now names an extra pack, register it first. If it names another Open Packs release, follow [Move to another Open Packs release](#move-to-another-open-packs-release) instead of the steps below.
+2. Compare what your service holds with the file. Use a terminal where `auth`, `api` and `repo` are set as before:
+
+   ```bash
+   file="$repo/.kittify/charter/open-kitty-github-io.json"
+   curl -fsS -D current.txt -H "$auth" "$api/activations/open-kitty-github-io" -o current.json \
+     && diff <(jq -S '.config' current.json) <(jq -S . "$file")
+   ```
+
+   No output means you are up to date. The update removes an item you see only after `<`, including anything you added for yourself. An item you see after both `<` and `>` stays: only the comma behind it changed.
+
+3. Send the file:
+
+   ```bash
+   rev=$(tr -d '\r' < current.txt | awk -F': ' 'tolower($1)=="etag" {print $2}')
+   curl -sS -X PUT -H "$auth" -H "If-Match: $rev" -H 'Content-Type: application/json' \
+     --data-binary "@$file" -o answer.json -w '%{http_code}\n' \
+     "$api/activations/open-kitty-github-io"
+   ```
+
+   `200` means it was replaced. `412` means your activation or its packs changed since step 2, so go back to step 2. `422` means the service refused the file, often because a pack is missing: `jq . answer.json` says why. After `412` or `422`, your activation is as it was.
+
+4. After a `200`, check that nothing was left out:
+
+   ```bash
+   jq '{dropped, droppedPins}' answer.json
+   ```
+
+   Both should be `null`. If not, your packs are not the ones this page names.
+
+### Move to another Open Packs release
+
+Charter refuses to register a new Open Packs release over the old one, because the packs require each other's exact version. Set the new release up beside the old one:
+
+1. Save any other activation you want to keep: `jq -S '.config'` on its `GET` answer gives the file to send again.
+2. Stop the service. Start it again with registration on, but give `--configRootLocation` a new, empty directory. You can keep your token and port.
+3. Follow [Set it up on your machine](#set-it-up-on-your-machine) again with the new release, from the packs on. Then create any activation you saved.
+
+The old directory is unchanged, so you can go back by starting the service on it again.
+
+Charter's guide [Share an activation with contributors](https://github.com/open-kitty/spec-kitty-charter/blob/main/docs/guides/share-an-activation.md) explains each of these steps.
 
 `activation.yaml` in this folder is a leftover from Spec Kitty before 4.0. Nothing reads it.

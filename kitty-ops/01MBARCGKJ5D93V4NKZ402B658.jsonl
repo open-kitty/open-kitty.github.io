@@ -1,0 +1,4 @@
+{"event": "started", "invocation_id": "01MBARCGKJ5D93V4NKZ402B658", "profile_id": "curator-carla", "profile_verified": false, "action": "dispatch", "request_text": "Add the exact update commands to this repository's Charter activation guide, because 'Change it' only describes them in words, and open a PR", "actor": "claude", "mode_of_work": "task_execution", "governance_context_available": false, "started_at": "2027-01-02T08:31:15.570278+00:00"}
+{"event": "completed", "invocation_id": "01MBARCGKJ5D93V4NKZ402B658", "completed_at": "2027-01-02T08:35:35.087942+00:00", "outcome": "done", "closed_by": "agent"}
+{"event": "artifact_link", "invocation_id": "01MBARCGKJ5D93V4NKZ402B658", "at": "2027-01-02T08:35:35.091993+00:00", "kind": "artifact", "ref": ".kittify/charter/README.md"}
+{"event": "commit_link", "invocation_id": "01MBARCGKJ5D93V4NKZ402B658", "at": "2027-01-02T08:35:35.092902+00:00", "sha": "7d4806ab3c5a8bd4ce89c672eea8e6db420834dc"}
